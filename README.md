@@ -9,7 +9,7 @@
 
 ```bash
 npm run build          # 构建：单文件测评页 + 静态站点
-npm test               # 全部校验：86 项链路断言 + 269 项站点断言 + 题库封印 + 违禁词扫描
+npm test               # 全部校验：112 项链路断言 + 269 项站点断言 + 题库封印 + 违禁词扫描
 npm run analyze:demo   # 用合成数据跑一遍分析管线（α / item-total / 重测 / EFA + 平行分析）
 ```
 

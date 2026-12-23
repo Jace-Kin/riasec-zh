@@ -57,6 +57,7 @@ const document = {
     if (!elements.has(id)) elements.set(id, makeEl(id));
     return elements.get(id);
   },
+  querySelectorAll: () => [],
   createElement: () => makeEl("created"),
   body: makeEl("body"),
   addEventListener: () => {},
@@ -114,9 +115,11 @@ for (const id of ITEM_ORDER) {
 }
 for (const it of bank.items.filter((i) => i.role === "infrequency")) { answers[it.id] = 1; times[it.id] = 9000; }
 for (const it of bank.items.filter((i) => i.role === "consistency")) { answers[it.id] = answers[it.pairsWith]; times[it.id] = 11000; }
+// 留最后一题（质量题，不计分）未答，用来验证「最后一题 → 查看结果」这条路
+delete answers[ITEM_ORDER[ITEM_ORDER.length - 1]];
 
 store.set("riasec-zh:" + bank.id + ":" + bank.version, JSON.stringify({
-  answers, times, idx: ITEM_ORDER.length - 1, startedAt: Date.now(), done: false,
+  answers, times, idx: ITEM_ORDER.length - 2, startedAt: Date.now(), done: false,
 }));
 
 /* ------------------------- 执行 ------------------------- */
@@ -140,8 +143,12 @@ const startBtn = document.getElementById("btn-start");
 assert(typeof startBtn.onclick === "function", "开始按钮已绑定");
 startBtn.onclick();
 assert(document.getElementById("s-quiz").hidden === false, "进入答题页");
+assert(document.getElementById("qidx").textContent === "第 67 / 68 题", "从断点（倒数第二题）继续");
 
 const nextBtn = document.getElementById("btn-next");
+assert(nextBtn.textContent === "下一题", "倒数第二题的按钮为「下一题」");
+nextBtn.onclick();
+assert(document.getElementById("qidx").textContent === "第 68 / 68 题", "进入最后一题");
 assert(nextBtn.textContent === "查看结果", "最后一题按钮文案正确");
 nextBtn.onclick();
 
@@ -171,6 +178,25 @@ assert(h.includes("will not be liable"), "含 USDOL/ETA 免责条款");
 assert(h.includes("职业兴趣探索"), "含量表标题");
 assert(!/\*\*[^*]+\*\*/.test(h), "结果页无残留 markdown 星号");
 assert(!/undefined|NaN|\[object Object\]/.test(h), "结果页无 undefined/NaN/[object Object]");
+
+/* ---- 对话式结果：分段展开 + 回看 ---- */
+assert(h.includes('class="step"'), "结果页按段（step）渲染，而不是一屏长文");
+assert(h.includes("我要试这个"), "行动建议可以选中为「30 天原型实验」");
+assert(h.includes('class="card protocard"') === false, "未选中行动时不显示原型实验卡");
+assert(h.includes("下面是「镜」"), "结果页标明这是「镜」阶段（对话式解读）");
+{
+  const ind = document.getElementById("step-ind").textContent;
+  const m = /^第 1 \/ (\d+) 段$/.exec(ind);
+  assert(!!m, "分段指示显示「第 1 / N 段」");
+  const totalSteps = m ? Number(m[1]) : 0;
+  assert(totalSteps >= 7, "结果页至少 7 段（教练开场 → 形状 → 逐维 → 方向 → 行动 → 边界 → 原始数据 → 收尾）");
+  assert(typeof document.getElementById("btn-step-next").onclick === "function", "有「继续」分段按钮");
+  assert(typeof document.getElementById("btn-step-prev").onclick === "function", "有「上一段」回看按钮");
+  document.getElementById("btn-step-next").onclick();
+  assert(document.getElementById("step-ind").textContent === "第 2 / " + totalSteps + " 段", "点「继续」进入下一段");
+  document.getElementById("btn-step-prev").onclick();
+  assert(document.getElementById("step-ind").textContent === "第 1 / " + totalSteps + " 段", "点「上一段」可以回看");
+}
 
 /* ---- 关卡结构 ---- */
 const LEVELS = JSON.parse(/const LEVELS = (\[[\s\S]*?\]);/.exec(html)[1]);
@@ -310,6 +336,45 @@ assert(typeof document.getElementById("btn-retry").onclick === "function", "重�
   const rankCells = [...lvlHtml.matchAll(/class="dimval">(\d+)\/(\d+)</g)];
   assert(rankCells.length === 6, "关卡结束时六个维度都已可测并显示名次（第 1 关即覆盖全维度）");
   assert(!lvlHtml.includes("未测"), "全部维度均已作答，不出现「未测」占位");
+
+  // —— 回归：点「继续」后必须真的进入第 2 关（此前只改了 state.idx 却没切回答题页）
+  document.getElementById("btn-nextlevel").onclick();
+  const introEl = document.getElementById("s-level-intro");
+  assert(document.getElementById("s-level").hidden === true, "点「继续」后离开关卡结束页");
+  assert(introEl.hidden === false, "先进入第 2 关的关卡开场页（关卡解锁节奏）");
+  assert(introEl.innerHTML.includes(LEVELS[1].name), "关卡开场页显示第 2 关名称");
+  assert(introEl.innerHTML.includes("进入第 2 关"), "关卡开场页有「进入第 2 关」按钮");
+  assert(introEl.innerHTML.includes(LEVELS[1].scene), "关卡开场页显示本关场景");
+  assert(document.getElementById("s-quiz").hidden === true, "关卡开场页时答题页保持隐藏");
+  document.getElementById("btn-enter-level").onclick();
+  assert(document.getElementById("s-quiz").hidden === false, "点「进入第 2 关」后真正进入答题页");
+  assert(document.getElementById("qidx").textContent === "第 11 / 68 题", "第 2 关从第 11 题开始");
+  assert(document.getElementById("qlevel").innerHTML.includes(LEVELS[1].name), "答题页显示第 2 关名称");
+}
+
+/* ---- 第三阶段：首次进入 → 第 1 关开场页 → 第 1 题 ---- */
+{
+  store.clear();
+  const sandbox3 = {
+    document, localStorage, console,
+    window: { scrollTo: () => {}, location: { reload: () => {} } },
+    location: { reload: () => {} },
+    confirm: () => true, alert: () => {},
+    Blob: class { constructor(p) { this.parts = p; } },
+    URL: { createObjectURL: () => "blob:x", revokeObjectURL: () => {} },
+    setTimeout: (fn) => fn(),
+    Date, Math, JSON, Object, Array, String, Number, Boolean, parseInt, parseFloat, isNaN,
+  };
+  sandbox3.globalThis = sandbox3;
+  vm.createContext(sandbox3);
+  for (const s of scripts) vm.runInContext(s, sandbox3, { filename: "inline-3.js" });
+
+  document.getElementById("btn-start").onclick();
+  assert(document.getElementById("s-level-intro").hidden === false, "首次点击「开始探索」→ 先看到第 1 关开场页");
+  assert(document.getElementById("s-level-intro").innerHTML.includes("进入第 1 关"), "第 1 关开场页有「进入第 1 关」按钮");
+  document.getElementById("btn-enter-level").onclick();
+  assert(document.getElementById("s-quiz").hidden === false, "点「进入第 1 关」→ 答题页");
+  assert(document.getElementById("qidx").textContent === "第 1 / 68 题", "从第 1 题开始");
 }
 
 console.log(failed ? `\n✗ ${failed} 项断言未通过` : "\n✓ 全部断言通过");

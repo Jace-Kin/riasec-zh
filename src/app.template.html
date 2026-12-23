@@ -75,6 +75,7 @@ li{margin-bottom:7px}
 .hero h1{color:#fff}
 .hero .lead{font-size:16px;line-height:1.8;color:rgba(255,255,255,.80);max-width:34em}
 .hero .wm{color:rgba(255,255,255,.09)}
+.hero .lvtitle{font-size:34px;line-height:1.3;margin:0 0 6px;color:#fff;letter-spacing:-.01em}
 .hero .rule{background:var(--warm)}
 .eyebrow{font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.55);text-transform:uppercase;margin-bottom:12px}
 
@@ -118,6 +119,29 @@ li{margin-bottom:7px}
 .hexwrap{display:flex;justify-content:center;padding:4px 0 2px}
 .notpicked{background:var(--warm-soft);border:1px solid rgba(201,105,74,.22);border-radius:var(--r);padding:16px 18px;margin:16px 0}
 .notpicked h3{color:var(--warm)}
+
+/* ---------- 关卡开场（关卡解锁节奏） ---------- */
+.ldots{display:flex;gap:8px;justify-content:center;margin:0 0 18px}
+.ldot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:12px;font-weight:600;color:var(--ink-3);background:var(--line-2)}
+.ldot.done{background:var(--brand-soft);color:var(--brand)}
+.ldot.now{background:var(--brand);color:#fff}
+
+/* ---------- 现场作业与笔记（只存本地） ---------- */
+textarea.note{width:100%;min-height:76px;border:1px solid var(--line);border-radius:var(--r);
+  padding:10px 12px;font-family:inherit;font-size:14.5px;line-height:1.7;color:var(--ink);
+  background:var(--paper);resize:vertical}
+textarea.note:focus{outline:none;border-color:var(--brand)}
+
+/* ---------- 对话式结果：分段展开 ---------- */
+.step{padding-top:2px}
+.stepnav{display:flex;align-items:center;gap:12px;margin:26px 0 6px;padding-top:16px;border-top:1px solid var(--line-2)}
+.pick{margin-top:10px;font-size:13.5px;padding:8px 14px}
+.act{margin-bottom:18px}
+.act.picked{border-left:3px solid var(--brand);padding-left:12px}
+.protocard{border-left:3px solid var(--brand)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2px}
+
 .foot{font-size:12px;line-height:1.75;color:var(--ink-3);margin-top:30px;padding-top:16px;border-top:1px solid var(--line-2)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
@@ -170,13 +194,22 @@ td,th{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vert
   </div>
 
   <div class="wm">03</div>
+  <h2>你会怎么走：测 → 镜 → 行</h2>
+  <div class="rule"></div>
+  <div class="card">
+    <p style="margin:0 0 12px"><b>测</b>　六关答题。每关按一个人生主题组织，题目打散了六个兴趣类型；每关结束你会看到目前的轮廓。</p>
+    <p style="margin:0 0 12px"><b>镜</b>　走完后，教练按你可能会问的顺序，一段一段讲给你听——每一段都由你自己点「继续」。</p>
+    <p style="margin:0"><b>行</b>　每关一个当场能做的现场作业；最后选一个 30 天原型实验，今天就能开始。</p>
+  </div>
+
+  <div class="wm">04</div>
   <h2>你会走过哪六关</h2>
   <div class="rule"></div>
   <div class="card" style="padding:6px 20px 16px">
 <!--__LEVELS_HTML__-->
   </div>
 
-  <div class="wm">04</div>
+  <div class="wm">05</div>
   <h2>它不会做什么</h2>
   <div class="rule"></div>
   <div class="card">
@@ -188,7 +221,7 @@ td,th{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vert
     </ul>
   </div>
 
-  <div class="wm">05</div>
+  <div class="wm">06</div>
   <h2>关于你的作答</h2>
   <div class="rule"></div>
   <div class="card">
@@ -209,6 +242,9 @@ td,th{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vert
     <b>请按真实感受作答。</b>这测评最怕的不是"答错"，而是"随手选"。如果某道题不好判断，就按第一反应选，并尽量别中途改答案——中途修改会让一致性检查失效。
   </div>
 </section>
+
+<!-- ============ 关卡开场页 ============ -->
+<section id="s-level-intro" hidden></section>
 
 <!-- ============ 答题页 ============ -->
 <section id="s-quiz" hidden>
@@ -246,25 +282,35 @@ td,th{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vert
 
 /* ============================ 状态 ============================ */
 var KEY = "riasec-zh:" + BANK.id + ":" + BANK.version;
-var state = { answers:{}, times:{}, order:[], idx:0, startedAt:null, t0:0 };
+var state = { answers:{}, times:{}, order:[], idx:0, startedAt:null, t0:0,
+              notes:{}, chosen:null, step:0 };
 
 // 题目 id → 题目对象（state.order 存的是 id，不是下标）
 var BY_ID = {};
 BANK.items.forEach(function(it){ BY_ID[it.id] = it; });
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
 
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
     if(!raw) return;
     var o = JSON.parse(raw);
-    if(o && o.answers){ state.answers=o.answers||{}; state.times=o.times||{}; state.idx=o.idx||0; state.startedAt=o.startedAt||null; }
+    if(o && o.answers){
+      state.answers=o.answers||{}; state.times=o.times||{}; state.idx=o.idx||0; state.startedAt=o.startedAt||null;
+      state.notes=o.notes||{};
+      state.chosen=(typeof o.chosen==="number")?o.chosen:null;
+      state.step=o.step||0;
+    }
   }catch(e){}
 }
 function save(){
   try{
     localStorage.setItem(KEY, JSON.stringify({
       answers:state.answers, times:state.times, idx:state.idx,
-      startedAt:state.startedAt
+      startedAt:state.startedAt, notes:state.notes, chosen:state.chosen, step:state.step
     }));
   }catch(e){}
 }
@@ -414,16 +460,21 @@ function renderHex(res, size){
 function dimOf(c){ for(var i=0;i<BANK.dimensions.length;i++) if(BANK.dimensions[i].code===c) return BANK.dimensions[i]; return null; }
 function nameOf(c){ var d=dimOf(c); return d?d.name:c; }
 
-/* 行动建议：带「原型类型」与「成本」标签 */
-function actionItem(a){
-  return '<li><span class="tag">'+TPL.PROTOTYPE_LABEL[a.p]+'</span> '+
-         '<span class="tag" style="background:var(--line-2);color:var(--ink-3)">'+TPL.COST_LABEL[a.c]+'</span>'+
-         '<div style="margin-top:4px">'+a.t+'</div></li>';
+/* 行动建议：带「原型类型」与「成本」标签；可选中一条作为 30 天原型实验 */
+function actionItem(a, idx, chosen){
+  var picked = (chosen === idx);
+  return '<li class="act'+(picked?' picked':'')+'">'+
+         '<div class="tags"><span class="tag">'+TPL.PROTOTYPE_LABEL[a.p]+'</span>'+
+         '<span class="tag" style="background:var(--line-2);color:var(--ink-3)">'+TPL.COST_LABEL[a.c]+'</span></div>'+
+         '<div style="margin-top:4px">'+a.t+'</div>'+
+         '<button class="btn '+(picked?'':'ghost ')+'pick" data-i="'+idx+'">'+
+         (picked?'已选 · 这是你的 30 天实验':'我要试这个')+'</button></li>';
 }
 
 /* ============================ 报告文本 ============================ */
 function buildNarrative(res){
   var out=[];
+  var acts=[];
   var top2 = res.order.slice(0,2);
   var pairKey = top2.slice().sort().join("");
   var pair = TPL.PAIR_TEXT[pairKey];
@@ -479,20 +530,37 @@ function buildNarrative(res){
   });
 
   // ⑤ 行动
-  var acts=[TPL.ACTION_TEXT[top2[0]].use, TPL.ACTION_TEXT[top2[1]].use];
+  acts=[TPL.ACTION_TEXT[top2[0]].use, TPL.ACTION_TEXT[top2[1]].use];
   if(low!==top2[0] && low!==top2[1]) acts.push(TPL.ACTION_TEXT[low].fix);
-  acts.push(TPL.ACTION_TEXT.general[0]);
+  var chosen = (typeof state.chosen==="number" && acts[state.chosen]) ? state.chosen : null;
+  var picked = (chosen!=null) ? acts[chosen] : null;
   out.push({ kind:"ask", q:"接下来 30 天，我具体做什么？",
-    why:"三条可以今天就开始的动作，以及两条更长期的事。",
-    html:'<ol class="actions">'+acts.slice(0,3).map(actionItem).join("")+'</ol>'+
-         '<p class="sm">另外两件长期的事：'+TPL.ACTION_TEXT.general[1].t+'</p>'+
-         '<p class="sm">'+TPL.ACTION_TEXT.general[2].t+'</p>'+
+    why:"三条可以今天就开始的动作——选一条，它就是你的原型实验。",
+    html:'<ol class="actions">'+acts.map(function(a,i){ return actionItem(a,i,chosen); }).join("")+'</ol>'+
+         '<p class="sm" style="margin-top:4px"><b>另外三件长期的事：</b></p>'+
+         '<ul class="sm"><li>'+TPL.ACTION_TEXT.general[0].t+'</li>'+
+         '<li>'+TPL.ACTION_TEXT.general[1].t+'</li>'+
+         '<li>'+TPL.ACTION_TEXT.general[2].t+'</li></ul>'+
+         (picked ?
+           '<div class="card protocard">'+
+             '<div class="who" style="font-size:12px;letter-spacing:.1em;color:var(--brand);font-weight:600;margin-bottom:8px">你的 30 天原型实验</div>'+
+             '<div class="tags"><span class="tag">'+TPL.PROTOTYPE_LABEL[picked.p]+'</span>'+
+             '<span class="tag" style="background:var(--line-2);color:var(--ink-3)">'+TPL.COST_LABEL[picked.c]+'</span></div>'+
+             '<p>'+picked.t+'</p>'+
+             '<textarea class="note" id="proto-note" rows="3" placeholder="做完之后，记一句你发现了什么（只保存在你的浏览器里，不会上传）">'+esc(state.notes.proto||"")+'</textarea>'+
+             '<div class="row" style="margin-top:8px"><button class="btn ghost" id="btn-save-proto">记下来</button>'+
+             '<span class="sm" id="proto-saved"></span></div>'+
+           '</div>'
+           : '<p class="sm">点上面的「我要试这个」，把它变成你的 30 天原型实验。</p>')+
          '<div class="quote" style="border-left-color:var(--warm)">如果你隔几天用同样的题再做一次，两次的差距会告诉你这个画像稳不稳定——'+
          '这比任何单次结论都更值得参考，也比多测一套量表更有用。</div>'+
          '<div class="card" style="border-left:3px solid var(--warm);margin-top:18px">'+
          '<h3 style="color:var(--warm)">'+TPL.TURNING_POINT.q+'</h3>'+
          '<p style="font-size:15px">'+TPL.TURNING_POINT.hint+'</p>'+
-         '<p class="sm" style="margin:0">'+TPL.TURNING_POINT.why+'</p>'+
+         '<textarea class="note" id="turn-note" rows="4" placeholder="那时候发生了什么、你做了什么选择、之后有什么不一样了">'+esc(state.notes.turning||"")+'</textarea>'+
+         '<div class="row" style="margin-top:8px"><button class="btn ghost" id="btn-save-turn">记下来</button>'+
+         '<span class="sm" id="turn-saved"></span></div>'+
+         '<p class="sm" style="margin:10px 0 0">'+TPL.TURNING_POINT.why+'</p>'+
          '<p class="sm" style="margin:8px 0 0"><b>'+TPL.TURNING_POINT.note+'</b></p></div>'
   });
 
@@ -503,7 +571,7 @@ function buildNarrative(res){
          '<p class="sm">如果你想核对原始数据或复测，下面可以导出逐题作答。</p>'
   });
 
-  return out;
+  return { sections: out, acts: acts };
 }
 
 /* ============================ 分享卡 ============================ */
@@ -590,15 +658,44 @@ function exportAnswers(res){
 
 /* ============================ 渲染 ============================ */
 function show(which){
-  ["intro","quiz","level","result"].forEach(function(s){
+  ["intro","quiz","level-intro","level","result"].forEach(function(s){
     document.getElementById("s-"+s).hidden = (s!==which);
   });
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* ---------- 关卡开场：每一关先给一个「进入」的门 ---------- */
+function renderLevelIntro(levelIdx){
+  var L = LEVELS[levelIdx];
+  var h=[];
+  h.push('<div class="hero">');
+  h.push('<div class="eyebrow">第 '+(levelIdx+1)+' / '+LEVELS.length+' 关 · 已走完 '+levelIdx+' 关</div>');
+  h.push('<div class="wm">'+String(levelIdx+1).padStart(2,"0")+'</div>');
+  h.push('<h2 class="lvtitle">'+L.name+'</h2>');
+  h.push('<div class="rule"></div>');
+  h.push('<p class="lead" style="margin:0 0 8px">'+L.subtitle+'</p>');
+  h.push('<p class="lead">'+L.scene+'</p>');
+  h.push('<p style="margin-top:24px"><button class="btn dark" id="btn-enter-level">进入第 '+(levelIdx+1)+' 关</button>'+
+         '<span class="sm" style="margin-left:12px;color:rgba(255,255,255,.6)">本关 '+L.count+' 道题 · 约 2 分钟</span></p>');
+  h.push('</div>');
+
+  h.push('<div class="ldots">'+LEVELS.map(function(x,i){
+    return '<span class="ldot'+(i<levelIdx?' done':'')+(i===levelIdx?' now':'')+'">'+(i+1)+'</span>';
+  }).join("")+'</div>');
+
+  h.push('<div class="card"><p style="margin:0"><b>这一关的提示：</b>'+L.difficulty+'</p></div>');
+  h.push('<p class="sm">和每一关一样，这一关的题目也打散了六个类型——答完这一关，你会看到更清楚的轮廓。</p>');
+
+  document.getElementById("s-level-intro").innerHTML=h.join("");
+  document.getElementById("btn-enter-level").onclick=function(){ show("quiz"); renderQuestion(); };
+  show("level-intro");
+}
+
 function renderResult(){
   var res=compute();
   var q=res.quality;
+  var narr=buildNarrative(res);
+  var steps=[];
   var h=[];
 
   h.push('<div style="padding:24px 0 0">');
@@ -606,7 +703,7 @@ function renderResult(){
   h.push('</div>');
   h.push('<div class="wm" style="margin-top:6px">✦</div>');
   h.push('<h2 style="font-size:25px;margin:2px 0 4px">你的兴趣形状</h2>');
-  h.push('<p class="muted" style="font-size:14.5px">职业兴趣探索（RIASEC 六型）· 六关走完了。下面按你可能会问的顺序讲。</p>');
+  h.push('<p class="muted" style="font-size:14.5px">职业兴趣探索（RIASEC 六型）· 六关走完了。下面是「镜」——教练按你可能会问的顺序，一段一段讲给你听。</p>');
 
   if(q.quality==="low"){
     h.push('<div class="banner" style="background:var(--warm-soft);border:1px solid rgba(201,105,74,.24);border-radius:var(--r);padding:15px 17px;margin:18px 0;font-size:14px;line-height:1.75">'+
@@ -616,43 +713,92 @@ function renderResult(){
     h.push('<p class="sm">作答质量：正常（用时 '+q.durationSec+' 秒）</p>');
   }
 
-  buildNarrative(res).forEach(function(sec){
+  // —— 分段内容：教练开场 → 形状 → 逐维 → 方向 → 行动 → 边界
+  narr.sections.forEach(function(sec){
     if(sec.kind==="coach"){
-      h.push('<div class="coach">'+sec.html+'</div>');
+      steps.push('<div class="coach">'+sec.html+'</div>');
     }else{
-      h.push('<div class="ask"><p class="q">'+sec.q+'</p><p class="why">'+sec.why+'</p></div>');
-      h.push('<div class="card">'+sec.html+'</div>');
+      steps.push('<div class="ask"><p class="q">'+sec.q+'</p><p class="why">'+sec.why+'</p></div>'+
+                 '<div class="card">'+sec.html+'</div>');
     }
   });
 
-  // 分数明细
-  h.push('<div class="ask"><p class="q">原始数据</p><p class="why">如果你想自己核对或复测。</p></div>');
-  h.push('<div class="card"><table><thead><tr><th>维度</th><th>原始分</th><th>相对位置</th><th>等级</th></tr></thead><tbody>');
+  // 原始数据
+  var raw='<div class="ask"><p class="q">原始数据</p><p class="why">如果你想自己核对或复测。</p></div>';
+  raw+='<div class="card"><table><thead><tr><th>维度</th><th>原始分</th><th>相对位置</th><th>等级</th></tr></thead><tbody>';
   res.dims.forEach(function(c){
-    h.push('<tr><td>'+c+' '+nameOf(c)+'</td><td>'+res.raw[c]+' / 50</td><td>'+
+    raw+='<tr><td>'+c+' '+nameOf(c)+'</td><td>'+res.raw[c]+' / 50</td><td>'+
       (res.per[c]!=null ? ('第 '+res.per[c]+' 百分位') : ('你六项中第 '+res.rank[c]))+'</td><td>'+
-      TPL.LEVEL_RULE[res.level[c]].label+'</td></tr>');
+      TPL.LEVEL_RULE[res.level[c]].label+'</td></tr>';
   });
-  h.push('</tbody></table><p class="sm" style="margin-top:12px">'+
-    '原始分 = 该维度 10 道题之和（每题 1–5 分）。等级由你在自己六项中的相对位置决定（z 值分档），不依赖外部常模。</p></div>');
+  raw+='</tbody></table><p class="sm" style="margin-top:12px">'+
+    '原始分 = 该维度 10 道题之和（每题 1–5 分）。等级由你在自己六项中的相对位置决定（z 值分档），不依赖外部常模。</p></div>';
+  steps.push(raw);
 
-  // 操作
-  h.push('<div class="ask"><p class="q">接下来</p></div>');
-  h.push('<div class="card"><div class="row">');
-  h.push('<button class="btn" id="btn-share">下载分享卡（PNG）</button>');
-  h.push('<button class="btn ghost" id="btn-export">导出我的作答（CSV）</button>');
-  h.push('<button class="btn ghost" id="btn-retry">重新走一遍</button>');
-  h.push('</div><p class="sm" style="margin-top:12px">如果你想把这份结果纳入我们的样本研究，请在导出后把 CSV 发到我们的收集邮箱；'+
-    '我们会在 24–48 小时内处理删除请求。这份结果页面<b>不会</b>自动上传任何数据。</p></div>');
-
-  // 署名
-  h.push('<div class="ask"><p class="q">量表来源与授权</p></div>');
-  h.push('<div class="card">'+TPL.ATTRIBUTION.onetFull.map(function(p){
+  // 收尾：带走 / 重新走 / 授权
+  var end='<div class="ask"><p class="q">接下来</p><p class="why">这份结果可以带走、可以核对，也可以重新走一遍。</p></div>';
+  end+='<div class="card"><div class="row">'+
+    '<button class="btn" id="btn-share">下载分享卡（PNG）</button>'+
+    '<button class="btn ghost" id="btn-export">导出我的作答（CSV）</button>'+
+    '<button class="btn ghost" id="btn-retry">重新走一遍</button>'+
+    '</div><p class="sm" style="margin-top:12px">如果你想把这份结果纳入我们的样本研究，请在导出后把 CSV 发到我们的收集邮箱；'+
+    '我们会在 24–48 小时内处理删除请求。这份结果页面<b>不会</b>自动上传任何数据。</p></div>';
+  end+='<div class="ask"><p class="q">量表来源与授权</p></div>';
+  end+='<div class="card">'+TPL.ATTRIBUTION.onetFull.map(function(p){
       return '<p style="font-size:13.5px;line-height:1.75;margin:0 0 10px">'+p+'</p>'; }).join("")+
-    '<p style="font-size:13px;color:var(--ink-3)">'+TPL.ATTRIBUTION.ipipNote+'</p></div>');
+    '<p style="font-size:13px;color:var(--ink-3)">'+TPL.ATTRIBUTION.ipipNote+'</p></div>';
+  steps.push(end);
+
+  // —— 分段渲染：一次只看一段，由你自己点「继续」；也能回看
+  h.push('<div id="steps">');
+  steps.forEach(function(s,i){
+    h.push('<div class="step" data-step="'+i+'"'+(i===0?'':' hidden')+'>'+s+'</div>');
+  });
+  h.push('</div>');
+  h.push('<div class="stepnav">'+
+    '<button class="btn ghost" id="btn-step-prev">上一段</button>'+
+    '<span class="sm" id="step-ind"></span>'+
+    '<span class="spacer"></span>'+
+    '<button class="btn" id="btn-step-next">继续</button>'+
+  '</div>');
 
   var el=document.getElementById("s-result");
   el.innerHTML=h.join("");
+
+  // —— 分段导航
+  var stepNow=0;
+  function showStep(i){
+    var total=steps.length;
+    stepNow=Math.max(0,Math.min(total-1,i));
+    state.step=stepNow; save();
+    var box=document.getElementById("steps");
+    Array.prototype.forEach.call(box.children,function(c,k){ c.hidden=(k!==stepNow); });
+    document.getElementById("step-ind").textContent="第 "+(stepNow+1)+" / "+total+" 段";
+    document.getElementById("btn-step-prev").disabled=(stepNow===0);
+    document.getElementById("btn-step-next").textContent=(stepNow===total-1)?"从头再看":"继续";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.getElementById("btn-step-next").onclick=function(){
+    if(stepNow===steps.length-1) showStep(0); else showStep(stepNow+1);
+  };
+  document.getElementById("btn-step-prev").onclick=function(){ showStep(stepNow-1); };
+
+  // —— 行动选择与笔记（只保存在本机）
+  Array.prototype.forEach.call(el.querySelectorAll(".pick"),function(b){
+    b.onclick=function(){ state.chosen=Number(b.getAttribute("data-i")); save(); renderResult(); };
+  });
+  var sp=document.getElementById("btn-save-proto");
+  if(sp) sp.onclick=function(){
+    var t=document.getElementById("proto-note");
+    state.notes.proto=t?t.value:""; save();
+    var s=document.getElementById("proto-saved"); if(s) s.textContent="已保存在本机 · 不会上传";
+  };
+  var st=document.getElementById("btn-save-turn");
+  if(st) st.onclick=function(){
+    var t=document.getElementById("turn-note");
+    state.notes.turning=t?t.value:""; save();
+    var s=document.getElementById("turn-saved"); if(s) s.textContent="已保存在本机 · 不会上传";
+  };
 
   document.getElementById("btn-share").onclick=function(){
     var cv=drawShareCard(res);
@@ -669,6 +815,7 @@ function renderResult(){
     '本页面全部计算在你的浏览器中完成，不上传任何作答数据。<br>'+TPL.ATTRIBUTION.onetFooter;
 
   show("result");
+  showStep(typeof state.step==="number"?state.step:0);
 }
 
 /* ============================ 关卡结束页 ============================ */
@@ -697,17 +844,22 @@ function renderLevelDone(levelIdx){
      }).join("")+'</div>');
   h.push('<p class="sm" style="margin-top:14px">⚠️ 这个轮廓还很粗糙——有些维度到现在只答了一两题。它会随着后面的关卡明显变化，现在别下结论。</p></div>');
 
-  // 现场作业
+  // 现场作业（可以写下来，只存在本机）
+  var taskKey = "task:"+L.code;
   h.push('<div class="ask"><p class="q">这一关的现场作业</p><p class="why">花一分钟，让这一关不只是被答完。</p></div>');
   h.push('<div class="card" style="border-left:3px solid var(--warm)"><p style="font-size:16px;margin:0 0 10px">'+L.microTask+'</p>'+
-    '<p class="sm" style="margin:0">做不做都行——它不会影响你的分数，只影响你之后对自己这份结果的信任程度。</p></div>');
+    '<textarea class="note" id="task-'+L.code+'" rows="3" placeholder="写在这里——只保存在你的浏览器里，不会上传">'+esc(state.notes[taskKey]||"")+'</textarea>'+
+    '<div class="row" style="margin-top:8px"><button class="btn ghost" id="btn-task-'+L.code+'">记下来了</button>'+
+    '<span class="sm" id="task-saved-'+L.code+'"></span></div>'+
+    '<p class="sm" style="margin:10px 0 0">做不做都行——它不会影响你的分数，只影响你之后对自己这份结果的信任程度。</p></div>');
 
   // 继续
   var next = LEVELS[levelIdx+1];
+  var remaining = state.order.length - (L.start + L.count);
   h.push('<div class="row" style="margin:26px 0 10px">');
   if(next){
-    h.push('<button class="btn" id="btn-nextlevel">进入第 '+(levelIdx+2)+' 关 · '+next.name+'</button>');
-    h.push('<span class="sm">还剩 '+state.order.length+' 题</span>');
+    h.push('<button class="btn" id="btn-nextlevel">继续 · 第 '+(levelIdx+2)+' 关 · '+next.name+'</button>');
+    h.push('<span class="sm">还剩 '+remaining+' 题</span>');
   }else{
     h.push('<button class="btn" id="btn-nextlevel">看看完整结果</button>');
     h.push('<span class="sm">六关都走完了</span>');
@@ -715,15 +867,26 @@ function renderLevelDone(levelIdx){
   h.push('</div>');
 
   document.getElementById("s-level").innerHTML=h.join("");
+
+  var tb=document.getElementById("task-"+L.code);
+  var sb=document.getElementById("btn-task-"+L.code);
+  if(tb && sb){
+    sb.onclick=function(){
+      state.notes[taskKey]=tb.value||""; save();
+      var s=document.getElementById("task-saved-"+L.code); if(s) s.textContent="已保存在本机 · 不会上传";
+    };
+  }
+
   document.getElementById("btn-nextlevel").onclick=function(){
-    if(next){ state.idx = next.start; save(); renderQuestion(); }
-    else { renderResult(); }
+    if(next){ state.idx = next.start; save(); renderLevelIntro(levelIdx+1); }
+    else { state.step=0; save(); renderResult(); }
   };
   show("level");
 }
 
 /* ============================ 答题交互 ============================ */
 function renderQuestion(){
+  show("quiz");                      // 任何入口调用 renderQuestion 都保证落在答题页
   var id = state.order[state.idx];
   var it = BY_ID[id];
   if(!it){ renderResult(); return; }
@@ -770,7 +933,7 @@ function next(){
     save();
     if(curLevel!==prevLevel){ renderLevelDone(prevLevel); return; }
     renderQuestion();
-  } else { save(); renderResult(); }
+  } else { state.step=0; save(); renderResult(); }
 }
 function prev(){
   if(state.idx>0){
@@ -782,18 +945,35 @@ function prev(){
 }
 
 /* ============================ 启动 ============================ */
+/* 从哪一步接着走：未开始 → 关卡开场；答到一半 → 当前题；已答完 → 结果 */
+function startFlow(){
+  var total = state.order.length;
+  var answered = 0;
+  for(var i=0;i<total;i++){ if(state.answers[state.order[i]]!=null) answered++; }
+  if(answered>=total){ renderResult(); return; }
+  var li = levelIndexOf(state.idx);
+  var L = LEVELS[li];
+  var started = false;
+  for(var j=0;j<L.itemIds.length;j++){ if(state.answers[L.itemIds[j]]!=null){ started=true; break; } }
+  if(state.idx===L.start && !started){ renderLevelIntro(li); }
+  else { show("quiz"); renderQuestion(); }
+}
+
 function init(){
   load();
   state.order = ITEM_ORDER.slice();
 
   var answered=Object.keys(state.answers).length;
   if(answered>0){
-    document.getElementById("resume-note").textContent="检测到未完成的作答（"+answered+"/"+state.order.length+"），可继续";
-    document.getElementById("btn-start").textContent="继续探索";
+    var allDone = answered >= state.order.length;
+    document.getElementById("resume-note").textContent = allDone
+      ? "已完成全部 "+answered+" 题，可查看结果"
+      : "检测到未完成的作答（"+answered+"/"+state.order.length+"），可继续";
+    document.getElementById("btn-start").textContent = allDone ? "查看结果" : "继续探索";
   }
   document.getElementById("btn-start").onclick=function(){
     if(!state.startedAt) state.startedAt=Date.now();
-    show("quiz"); renderQuestion();
+    startFlow();
   };
   document.getElementById("btn-next").onclick=next;
   document.getElementById("btn-prev").onclick=prev;

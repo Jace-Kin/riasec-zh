@@ -36,9 +36,12 @@ for (const [n, re] of techniques) {
 }
 
 console.log("\n=== 交互结构 ===");
-const secs = [...h.matchAll(/<section id="s-([a-z]+)"/g)].map((m) => m[1]);
+const secs = [...h.matchAll(/<section id="s-([a-z-]+)"/g)].map((m) => m[1]);
 console.log("  页面分区   :", secs.join(", "));
+console.log("  关卡开场页 :", secs.includes("level-intro") ? "✓" : "✗");
 console.log("  关卡结束页 :", secs.includes("level") ? "✓" : "✗");
 console.log("  教练开场   :", h.includes("你的探索教练") ? "✓" : "✗");
 console.log("  提问式分区 :", (h.match(/class="ask"/g) || []).length, "处");
+console.log("  分段结果页 :", h.includes('class="step"') ? "✓（一次一段，可继续/回看）" : "✗");
+console.log("  30 天实验  :", h.includes("我要试这个") ? "✓（可选一条行动）" : "✗");
 console.log("  分享卡夜色 :", h.includes('grad.addColorStop(0,"#0E0C16")') ? "✓" : "✗");
