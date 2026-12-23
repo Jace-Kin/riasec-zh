@@ -158,6 +158,7 @@ assert(document.getElementById("s-result").hidden === false, "进入结果页");
 assert(h.includes("<svg"), "渲染出六边形 SVG");
 assert(h.includes("你的兴趣形状"), "含标题「你的兴趣形状」");
 assert(h.includes("你的探索教练"), "含教练式开场");
+assert(h.includes("小灯 · 你的探索教练"), "教练开场由美术 IP「小灯」出场");
 assert(h.includes("它没有告诉你的事"), "含「未选中的方向」段落");
 assert(h.includes("六个维度分别意味着什么") === false, "旧的图表清单式标题已移除（改为叙事式分区）");
 assert((h.match(/class="ask"/g) || []).length >= 4, "结果页含 4 个以上叙事式提问分区");
@@ -250,6 +251,21 @@ assert(intro.includes("按理想条件回答"), "指导语：理想条件 vs 现
 assert(intro.includes("第一个浮现的念头"), "指导语：给第一个浮现的念头（Standards 4.16 Comment）");
 assert(intro.includes("施测条件"), "指导语说明其本身属施测条件的一部分");
 
+/* ---- 美术 IP「小灯」与扁平矢量插画 ---- */
+assert(intro.includes("小灯"), "首屏出现美术 IP 角色「小灯」");
+assert(intro.includes('class="art art-hero"'), "首屏 hero 含扁平矢量插画（内联 SVG）");
+assert(intro.includes('class="ip-svg"'), "首屏含小灯头像（内联 SVG）");
+assert(!/<img[^>]+src="http/.test(html), "所有插画都是内联 SVG（无外部图片）");
+{
+  const artMatch = /const ART = (\{.*\});\n/.exec(html);
+  assert(!!artMatch, "产物中含 ART 插画常量");
+  if (artMatch) {
+    const ART = JSON.parse(artMatch[1]);
+    assert(!!ART.hero && !!ART.mini, "ART 含 hero 与 mini 插画");
+    for (const L of LEVELS) assert(!!ART.levels[L.code] && ART.levels[L.code].includes("<svg"), `关卡 ${L.code} 有对应的扁平矢量插画`);
+  }
+}
+
 // 规则 7：题干内容封印
 {
   const sealPath = resolve(ROOT, "content/riasec-zh/v1.0.0/content.seal.json");
@@ -326,6 +342,7 @@ assert(typeof document.getElementById("btn-retry").onclick === "function", "重�
   const lvlHtml = document.getElementById("s-level").innerHTML;
   assert(document.getElementById("s-level").hidden === false, "答完第 1 关 → 进入关卡结束页");
   assert(lvlHtml.includes("现场作业"), "关卡结束页含「现场作业」");
+  assert(lvlHtml.includes("小灯"), "关卡结束页有小灯的一句话");
   assert(lvlHtml.includes(L1.microTask), "关卡结束页含本关的具体任务文案");
   assert(lvlHtml.includes("到目前为止"), "关卡结束页给出累积轮廓");
   assert(lvlHtml.includes("还很粗糙"), "关卡结束页提示轮廓尚不稳固（防过度解读）");
@@ -345,6 +362,9 @@ assert(typeof document.getElementById("btn-retry").onclick === "function", "重�
   assert(introEl.innerHTML.includes(LEVELS[1].name), "关卡开场页显示第 2 关名称");
   assert(introEl.innerHTML.includes("进入第 2 关"), "关卡开场页有「进入第 2 关」按钮");
   assert(introEl.innerHTML.includes(LEVELS[1].scene), "关卡开场页显示本关场景");
+  assert(introEl.innerHTML.includes("class=\"art\""), "关卡开场页含本关的扁平矢量插画");
+  assert(introEl.innerHTML.includes("小灯"), "关卡开场页有小灯的台词");
+  assert(introEl.innerHTML.includes("class=\"map\""), "关卡开场页含六关进度路径");
   assert(document.getElementById("s-quiz").hidden === true, "关卡开场页时答题页保持隐藏");
   document.getElementById("btn-enter-level").onclick();
   assert(document.getElementById("s-quiz").hidden === false, "点「进入第 2 关」后真正进入答题页");

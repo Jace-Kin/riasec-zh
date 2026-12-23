@@ -18,6 +18,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import TEMPLATES from "../content/riasec-zh/v1.0.0/report-templates.js";
+import { IP, ART } from "../content/riasec-zh/v1.0.0/illustrations.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = resolve(ROOT, "content/riasec-zh/v1.0.0");
@@ -169,6 +170,24 @@ function guardUnifiedScene(themesRaw) {
   }
 }
 
+// 美术 IP 守卫：插画必须是内联 SVG、零外链、零脚本
+function guardArt(art, themeCodes) {
+  const all = [
+    ["hero", art.hero],
+    ["mini", art.mini],
+    ...themeCodes.map((c) => [`levels.${c}`, art.levels?.[c]]),
+  ];
+  for (const [name, s] of all) {
+    if (typeof s !== "string" || !s.includes("<svg")) fail(`插画 ${name} 不是合法的内联 SVG`);
+    if (/<script/i.test(s) || /https?:\/\//i.test(s) || /\son[a-z]+\s*=/i.test(s)) {
+      fail(`插画 ${name} 不得包含脚本、事件属性或外部链接（单文件必须自包含）`);
+    }
+  }
+  for (const code of themeCodes) {
+    if (!art.levels?.[code]) fail(`缺少关卡插画：${code}`);
+  }
+}
+
 // 规则 7：效度证据一旦建立，题干呈现方式即为锁定项（version ↔ 内容哈希绑定）
 // 哈希只覆盖**测量内容**（id / type / 计分归属 / 题干 / 配对关系），
 // 不覆盖内部字段命名——改字段名不应触发"修订"告警，改题干必须触发。
@@ -302,11 +321,16 @@ function main() {
   const bankLiteral = JSON.stringify(bank);
   const tplLiteral = JSON.stringify(TEMPLATES);
 
+  // 美术 IP 守卫：插画必须是内联 SVG（无外链、无脚本、无事件属性），六个关卡都要有图
+  guardArt(ART, themesRaw.themes.map((t) => t.code));
+
   if (!html.includes("/*__BANK__*/")) fail("模板缺少 /*__BANK__*/ 占位符");
   if (!html.includes("/*__TPL__*/")) fail("模板缺少 /*__TPL__*/ 占位符");
+  if (!html.includes("/*__IP__*/")) fail("模板缺少 /*__IP__*/ 占位符");
 
   html = html.replace("/*__BANK__*/", `const BANK = ${bankLiteral};\nconst ITEM_ORDER = ${JSON.stringify(order)};\nconst LEVELS = ${JSON.stringify(levels)};`);
   html = html.replace("/*__TPL__*/", `const TPL = ${tplLiteral};`);
+  html = html.replace("/*__IP__*/", `const IP = ${JSON.stringify(IP)};\nconst ART = ${JSON.stringify(ART)};`);
 
   // 首屏静态渲染六关清单（保持静态，不依赖 JS；也让"首屏"包含完整的服务说明）
   const levelsHtml = levels.map((L, i) => `
@@ -319,6 +343,10 @@ function main() {
         </div>`).join("");
   if (!html.includes("<!--__LEVELS_HTML__-->")) fail("模板缺少 <!--__LEVELS_HTML__--> 占位符");
   html = html.replace("<!--__LEVELS_HTML__-->", levelsHtml);
+
+  // 美术 IP：把内联 SVG 注入静态首屏（小灯 + hero 插画）
+  if (html.includes("<!--__HERO_ART__-->")) html = html.replace("<!--__HERO_ART__-->", ART.hero);
+  if (html.includes("<!--__IP_MINI__-->")) html = html.split("<!--__IP_MINI__-->").join(ART.mini);
 
   mkdirSync(OUT_DIR, { recursive: true });
   const out = resolve(OUT_DIR, `riasec-zh-v${bank.version}.html`);

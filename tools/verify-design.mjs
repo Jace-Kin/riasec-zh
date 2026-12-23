@@ -45,3 +45,9 @@ console.log("  提问式分区 :", (h.match(/class="ask"/g) || []).length, "处"
 console.log("  分段结果页 :", h.includes('class="step"') ? "✓（一次一段，可继续/回看）" : "✗");
 console.log("  30 天实验  :", h.includes("我要试这个") ? "✓（可选一条行动）" : "✗");
 console.log("  分享卡夜色 :", h.includes('grad.addColorStop(0,"#0E0C16")') ? "✓" : "✗");
+
+console.log("\n=== 美术 IP「小灯」 ===");
+console.log("  角色出现   :", h.includes("小灯") ? "✓" : "✗");
+console.log("  hero 插画  :", h.includes('class="art art-hero"') ? "✓" : "✗");
+console.log("  关卡插画   :", (h.match(/class=\\"art\\"/g) || []).length + " 处（构建期注入 6 关）");
+console.log("  内联 SVG   :", h.includes("ip-svg") ? "✓（无外部图片依赖）" : "✗");

@@ -121,11 +121,29 @@ li{margin-bottom:7px}
 .notpicked h3{color:var(--warm)}
 
 /* ---------- 关卡开场（关卡解锁节奏） ---------- */
-.ldots{display:flex;gap:8px;justify-content:center;margin:0 0 18px}
-.ldot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-      font-size:12px;font-weight:600;color:var(--ink-3);background:var(--line-2)}
-.ldot.done{background:var(--brand-soft);color:var(--brand)}
-.ldot.now{background:var(--brand);color:#fff}
+.map{display:flex;align-items:center;margin:0 2px 18px}
+.mnode{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+       font-size:12px;font-weight:600;color:var(--ink-3);background:var(--line-2)}
+.mnode.done{background:var(--brand-soft);color:var(--brand)}
+.mnode.now{background:var(--warm);color:#fff}
+.mline{flex:1;height:2px;background:var(--line);margin:0 5px;border-radius:2px}
+.mline.done{background:var(--brand);opacity:.55}
+
+/* ---------- 美术 IP「小灯」与扁平矢量插画 ---------- */
+.art{display:block;width:100%;height:auto;border-radius:var(--r)}
+.artwrap{margin:0 0 16px}
+.hero-art{max-width:380px;margin:12px 0 6px}
+.hero-art svg{display:block;width:100%;height:auto}
+.ip-svg{display:block;width:100%;height:100%}
+.ip-line{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14.5px;line-height:1.7}
+.ip-avatar{flex:0 0 auto;width:30px;height:38px}
+.ip-line b{display:block;font-size:12px;letter-spacing:.08em;color:var(--brand);margin-bottom:2px}
+.ip-line-hero{color:rgba(255,255,255,.86);margin-top:16px}
+.ip-line-hero b{color:#F3E1BD}
+.ip-line-hero .ip-avatar{width:36px;height:45px}
+.who{display:flex;align-items:center;gap:7px}
+.who-av{display:inline-block;width:22px;height:28px;flex:0 0 auto}
+.who-av .ip-svg{width:100%;height:100%}
 
 /* ---------- 现场作业与笔记（只存本地） ---------- */
 textarea.note{width:100%;min-height:76px;border:1px solid var(--line);border-radius:var(--r);
@@ -165,6 +183,9 @@ td,th{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vert
     <div class="rule"></div>
     <p class="lead">这是一次<b>自我探索</b>，不是一次判定。<br>
       你会走过六段路，每段问一组关于「具体做什么」的问题；走完之后，你会拿到一张属于你的兴趣形状图——它告诉你你更愿意把时间花在哪类事情上，<b>不</b>告诉你你适合什么职业，也<b>不</b>评估你的能力。</p>
+    <div class="hero-art"><!--__HERO_ART__--></div>
+    <div class="ip-line ip-line-hero"><span class="ip-avatar"><!--__IP_MINI__--></span>
+      <div><b>小灯 · 你的同路人</b>「我是小灯。接下来的六段路，我照亮，你走。灯只照见下一步，路还是你自己走。」</div></div>
     <p style="margin-top:22px" id="start"><button class="btn dark" id="btn-start">开始探索</button>
       <span class="sm" style="margin-left:12px;color:rgba(255,255,255,.6)" id="resume-note"></span></p>
   </div>
@@ -275,6 +296,7 @@ td,th{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vert
 <script>
 /*__BANK__*/
 /*__TPL__*/
+/*__IP__*/
 </script>
 <script>
 (function(){
@@ -483,7 +505,7 @@ function buildNarrative(res){
 
   // ① 教练开场
   out.push({ kind:"coach", html:
-    '<div class="who">你的探索教练</div>'+
+    '<div class="who"><span class="who-av">'+ART.mini+'</span>'+IP.name+' · 你的探索教练</div>'+
     '<p>先把最要紧的一句说清楚：<b>你的兴趣形状偏向「'+nameOf(top2[0])+'」与「'+nameOf(top2[1])+'」</b>，而它们排最后的，是「'+nameOf(low)+'」。</p>'+
     '<p>但我想先打个预防针。分数是<b>相对排序</b>——它只告诉你"你喜欢什么"，不告诉你"你能做什么"。元分析显示，兴趣与职业满意度的相关大约只有 r=.19，和工作绩效的关联也才 .30 左右。<b>所以这张图不是判决书，是一面参照系。</b></p>'+
     '<p>下面我按你可能会问的顺序讲。你可以只看想看的部分。</p>'
@@ -575,6 +597,32 @@ function buildNarrative(res){
 }
 
 /* ============================ 分享卡 ============================ */
+/* 在 canvas 上画一版小灯（与 illustrations.js 的 SVG 同一造型） */
+function drawDeng(g, x, y, s){
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.lineCap="round";
+  g.fillStyle="rgba(201,105,74,.16)"; g.beginPath(); g.arc(60,82,54,0,Math.PI*2); g.fill();
+  g.strokeStyle="#2E2743"; g.lineWidth=5;
+  g.beginPath(); g.moveTo(60,14); g.lineTo(60,26); g.stroke();
+  g.beginPath(); g.moveTo(38,34); g.quadraticCurveTo(60,14,82,34); g.stroke();
+  g.fillStyle="#2E2743"; g.beginPath(); g.roundRect(34,32,52,12,6); g.fill();
+  g.fillStyle="#F3E1BD"; g.beginPath(); g.roundRect(26,42,68,70,20); g.fill();
+  g.strokeStyle="#2E2743"; g.lineWidth=5; g.stroke();
+  g.fillStyle="#2E2743";
+  g.beginPath(); g.arc(47,72,4.5,0,Math.PI*2); g.fill();
+  g.beginPath(); g.arc(73,72,4.5,0,Math.PI*2); g.fill();
+  g.beginPath(); g.moveTo(52,84); g.quadraticCurveTo(60,91,68,84); g.stroke();
+  g.fillStyle="rgba(201,105,74,.28)";
+  g.beginPath(); g.arc(36,82,5,0,Math.PI*2); g.fill();
+  g.beginPath(); g.arc(84,82,5,0,Math.PI*2); g.fill();
+  g.fillStyle="#2E2743"; g.beginPath(); g.roundRect(40,110,40,9,4.5); g.fill();
+  g.beginPath(); g.moveTo(50,119); g.lineTo(50,130); g.stroke();
+  g.beginPath(); g.moveTo(70,119); g.lineTo(70,130); g.stroke();
+  g.beginPath(); g.moveTo(42,130); g.lineTo(58,130); g.stroke();
+  g.beginPath(); g.moveTo(62,130); g.lineTo(78,130); g.stroke();
+  g.restore();
+}
+
 function drawShareCard(res){
   var W=1080,H=1350,S=2;
   var cv=document.createElement("canvas"); cv.width=W*S; cv.height=H*S;
@@ -592,6 +640,8 @@ function drawShareCard(res){
   var rg=g.createRadialGradient(W-120,90,10,W-120,90,380);
   rg.addColorStop(0,"rgba(201,105,74,.34)"); rg.addColorStop(1,"rgba(201,105,74,0)");
   g.fillStyle=rg; g.beginPath(); g.arc(W-120,90,380,0,Math.PI*2); g.fill();
+  // 小灯（美术 IP）
+  drawDeng(g, 900, 96, 0.92);
 
   g.textAlign="left";
   g.fillStyle="rgba(255,255,255,.62)"; g.font="500 20px "+FONT;
@@ -665,6 +715,15 @@ function show(which){
 }
 
 /* ---------- 关卡开场：每一关先给一个「进入」的门 ---------- */
+function journeyMap(levelIdx){
+  var out='<div class="map">';
+  for(var i=0;i<LEVELS.length;i++){
+    if(i) out+='<span class="mline'+(i<=levelIdx?' done':'')+'"></span>';
+    out+='<span class="mnode'+(i<levelIdx?' done':'')+(i===levelIdx?' now':'')+'">'+(i+1)+'</span>';
+  }
+  return out+'</div>';
+}
+
 function renderLevelIntro(levelIdx){
   var L = LEVELS[levelIdx];
   var h=[];
@@ -679,10 +738,9 @@ function renderLevelIntro(levelIdx){
          '<span class="sm" style="margin-left:12px;color:rgba(255,255,255,.6)">本关 '+L.count+' 道题 · 约 2 分钟</span></p>');
   h.push('</div>');
 
-  h.push('<div class="ldots">'+LEVELS.map(function(x,i){
-    return '<span class="ldot'+(i<levelIdx?' done':'')+(i===levelIdx?' now':'')+'">'+(i+1)+'</span>';
-  }).join("")+'</div>');
-
+  h.push('<div class="artwrap">'+ (ART.levels[L.code]||"") +'</div>');
+  h.push(journeyMap(levelIdx));
+  h.push('<div class="ip-line"><span class="ip-avatar">'+ART.mini+'</span><div><b>'+IP.name+' · '+IP.role+'</b>「'+(IP.levelLines[L.code]||"")+'」</div></div>');
   h.push('<div class="card"><p style="margin:0"><b>这一关的提示：</b>'+L.difficulty+'</p></div>');
   h.push('<p class="sm">和每一关一样，这一关的题目也打散了六个类型——答完这一关，你会看到更清楚的轮廓。</p>');
 
@@ -703,7 +761,7 @@ function renderResult(){
   h.push('</div>');
   h.push('<div class="wm" style="margin-top:6px">✦</div>');
   h.push('<h2 style="font-size:25px;margin:2px 0 4px">你的兴趣形状</h2>');
-  h.push('<p class="muted" style="font-size:14.5px">职业兴趣探索（RIASEC 六型）· 六关走完了。下面是「镜」——教练按你可能会问的顺序，一段一段讲给你听。</p>');
+  h.push('<p class="muted" style="font-size:14.5px">职业兴趣探索（RIASEC 六型）· 六关走完了。下面是「镜」——'+IP.name+'按你可能会问的顺序，一段一段讲给你听。</p>');
 
   if(q.quality==="low"){
     h.push('<div class="banner" style="background:var(--warm-soft);border:1px solid rgba(201,105,74,.24);border-radius:var(--r);padding:15px 17px;margin:18px 0;font-size:14px;line-height:1.75">'+
@@ -832,6 +890,8 @@ function renderLevelDone(levelIdx){
   h.push('<div class="rule"></div>');
 
   h.push('<div class="card"><p>'+L.difficulty+'</p></div>');
+  h.push('<div class="ip-line"><span class="ip-avatar">'+ART.mini+'</span><div><b>'+IP.name+' · '+IP.role+'</b>「'+(IP.doneLines[L.code]||"")+'」</div></div>');
+  h.push(journeyMap(levelIdx+1));
 
   // 累积轮廓
   h.push('<div class="ask"><p class="q">到目前为止，你的轮廓长什么样？</p><p class="why">每一关的题目都覆盖了多个维度，所以这里能看到一个初步形状。</p></div>');
