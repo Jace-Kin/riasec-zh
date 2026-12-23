@@ -32,10 +32,10 @@ const PAGES = resolve(SITE, "pages");
 const OUT = resolve(ROOT, "dist-site");
 
 const SITE_NAME = "职业兴趣探索";
-const CONTACT_EMAIL = "https://github.com/archjasonchenz-design/riasec-zh/issues/new";
+const CONTACT_EMAIL = "https://github.com/Jace-Kin/riasec-zh/issues/new";
 const YEAR = "2026";
-// 站点根地址（用于 canonical / og:url）。部署到正式域名后改这一处即可。
-const SITE_URL = process.env.SITE_URL || "https://example.com";
+// 站点根地址（用于 canonical / og:url）。换正式域名后改这一处即可。
+const SITE_URL = process.env.SITE_URL || "https://jace-kin.github.io/riasec-zh";
 
 /* ------------------------- 结构化数据 -------------------------
  * 注意：Google 的 Quiz 富媒体（Education Q&A）只适用于抽认卡，

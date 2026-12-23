@@ -4,7 +4,7 @@
 > 题目改编自美国劳工部 O\*NET® Interest Profiler；六关施测、本地计分、方法学公开、逐题可溯源。
 > 当前阶段：**研究性内测**，样本收集中，尚未建立正式常模，不开展经营性业务。
 
-🌐 **在线体验**：<https://archjasonchenz-design.github.io/riasec-zh/>
+🌐 **在线体验**：<https://jace-kin.github.io/riasec-zh/>
 
 ```bash
 npm run build          # 构建：单文件测评页 + 静态站点
