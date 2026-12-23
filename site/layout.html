@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{PAGE_DESC}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="robots" content="{{ROBOTS}}">
+<meta property="og:type" content="og:{{OG_TYPE}}">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{PAGE_TITLE}}">
+<meta property="og:description" content="{{PAGE_DESC}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0C16">
+<link rel="stylesheet" href="{{ROOT}}assets/site.css">
+{{HEAD_EXTRA}}
+</head>
+<body class="{{BODY_CLASS}}">
+
+<header class="nav">
+  <div class="inner">
+    <a class="logo" href="{{ROOT}}index.html">{{SITE_NAME}}</a>
+    <nav>
+      <a href="{{ROOT}}assess/index.html">测评</a>
+      <a href="{{ROOT}}method.html"{{NAV_ACTIVE_METHOD}}>方法学</a>
+      <a href="{{ROOT}}about.html"{{NAV_ACTIVE_ABOUT}}>关于</a>
+      <a href="{{ROOT}}privacy.html"{{NAV_ACTIVE_PRIVACY}}>隐私</a>
+      <a class="cta" href="{{ROOT}}assess/riasec.html">开始测评</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+{{CONTENT}}
+</main>
+
+<footer class="foot">
+  <div class="inner">
+    <div class="col">
+      <h4>产品</h4>
+      <a href="{{ROOT}}assess/riasec.html">职业兴趣测评（RIASEC 六型）</a><br>
+      <a href="{{ROOT}}method.html">方法学说明</a><br>
+      <a href="{{ROOT}}about.html">关于我们</a>
+    </div>
+    <div class="col">
+      <h4>说明</h4>
+      <a href="{{ROOT}}privacy.html">隐私政策</a><br>
+      <a href="{{ROOT}}terms.html">用户协议</a><br>
+      <a href="{{ROOT}}method.html#sources">量表来源与授权</a>
+    </div>
+    <div class="col">
+      <h4>状态</h4>
+      <span>内测版 v1.0.0 · 样本收集中</span><br>
+      <span>尚未建立正式常模</span><br>
+      <span>结果不用于招聘录用决策</span>
+    </div>
+  </div>
+  <div class="legal">
+    题目改编自 O*NET® Interest Profiler（美国劳工部 USDOL/ETA 开发），依 O*NET Tools Developer License 使用。<br>
+    O*NET® is a trademark of USDOL/ETA. USDOL/ETA has not approved, endorsed, or tested these modifications.<br>
+    本站与 USDOL/ETA 无隶属、授权或背书关系。© {{YEAR}} {{SITE_NAME}} · 本站当前为研究性内测，未开展经营性业务。
+  </div>
+</footer>
+
+</body>
+</html>

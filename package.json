@@ -1,0 +1,25 @@
+{
+  "name": "career-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "职业兴趣探索（RIASEC 六型）· 中文本土化内测项目",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs && node tools/build-site.mjs",
+    "build:tool": "node tools/build.mjs",
+    "build:site": "node tools/build-site.mjs",
+    "test": "node tools/smoke-test.mjs && node tools/site-test.mjs && node tools/seal.mjs --check && node tools/check-forbidden-terms.mjs",
+    "test:tool": "node tools/smoke-test.mjs",
+    "test:site": "node tools/site-test.mjs",
+    "check:terms": "node tools/check-forbidden-terms.mjs",
+    "seal": "node tools/seal.mjs",
+    "seal:check": "node tools/seal.mjs --check",
+    "questionnaire": "node tools/export-questionnaire.mjs",
+    "analyze": "python tools/analyze.py --data data/responses.csv --retest data/retest.csv",
+    "synthetic": "python tools/make-synthetic-data.py",
+    "verify:design": "node tools/verify-design.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

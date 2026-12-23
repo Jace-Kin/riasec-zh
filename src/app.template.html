@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="职业兴趣探索（RIASEC 六型）：68 道题、约 13 分钟，测出你在六类工作活动上的相对位置，并明确说明这份结果没有告诉你什么。题目改编自 O*NET Interest Profiler。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="职业兴趣探索 · RIASEC 六型">
+<meta property="og:description" content="测出你的兴趣形状——以及它没告诉你什么。68 道题，约 13 分钟，不注册、不上传。">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#0E0C16">
+<title>职业兴趣探索 · RIASEC 六型 · 内测版</title>
+<style>
+/* ============================================================
+   设计系统（对齐风变人生设计的版式手法，用我们自己的资产与色相）
+   手法来源：夜色 hero + 扁平无阴影 + 水印大编号 + 标题下短横线
+             + 点阵纹理 + 超大留白 + 左文右图
+   ============================================================ */
+:root{
+  --night-900:#0E0C16; --night-800:#16131F; --night-700:#221C31; --night-600:#2E2743;
+  --brand:#2F6F5E; --brand-2:#3D8A74; --brand-soft:rgba(47,111,94,.10);
+  --warm:#C9694A; --warm-soft:rgba(201,105,74,.10);
+  --paper:#FAFBFC; --card:#FFFFFF;
+  --ink:#12131A; --ink-2:#40424D; --ink-3:#646A73;
+  --line:rgba(100,106,115,.16); --line-2:rgba(100,106,115,.10);
+  --wm:rgba(100,106,115,.08);
+  --r:8px; --maxw:720px;
+  --c-R:#B4533A; --c-I:#3D6B9E; --c-A:#8A5AA8; --c-S:#2F7F5F; --c-E:#B3801F; --c-C:#5D6470;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--font);
+  font-size:16px; line-height:1.78; -webkit-font-smoothing:antialiased;
+  padding:0 18px calc(48px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:var(--maxw);margin:0 auto}
+h1{font-size:28px;line-height:1.42;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.5;margin:0 0 6px}
+h3{font-size:16px;line-height:1.6;margin:0 0 8px}
+p{margin:0 0 12px}
+a{color:var(--brand)}
+small,.sm{font-size:13px;line-height:1.72;color:var(--ink-3)}
+.muted{color:var(--ink-3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:16px 0}
+.rule{width:56px;height:3px;background:var(--brand);border-radius:2px;margin:14px 0 20px}
+.rule.warm{background:var(--warm)}
+.wm{font-size:88px;line-height:1;font-weight:600;color:var(--wm);letter-spacing:-.02em;user-select:none}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand);margin:0 6px 6px 0}
+.tag.warn{background:var(--warm-soft);color:var(--warm)}
+.tag.night{background:rgba(255,255,255,.10);color:rgba(255,255,255,.82)}
+.btn{display:inline-block;appearance:none;border:0;border-radius:var(--r);background:var(--brand);color:#fff;
+     font-size:15px;font-weight:600;padding:12px 22px;cursor:pointer;font-family:inherit;line-height:1.3}
+.btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+.btn.dark{background:#fff;color:var(--night-900)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+ul,ol{padding-left:20px;margin:0 0 12px}
+li{margin-bottom:7px}
+
+/* ---------- 夜色 hero ---------- */
+.hero{background:linear-gradient(168deg,var(--night-900) 0%,var(--night-700) 62%,var(--night-600) 100%);
+      color:#fff;border-radius:0 0 22px 22px;padding:46px 4px 54px;margin:0 -18px 30px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.5;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 78%);
+          mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 78%)}
+.hero::after{content:"";position:absolute;width:340px;height:340px;right:-90px;top:-70px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,105,74,.34),transparent 68%)}
+.hero > *{position:relative;z-index:2}
+.hero h1{color:#fff}
+.hero .lead{font-size:16px;line-height:1.8;color:rgba(255,255,255,.80);max-width:34em}
+.hero .wm{color:rgba(255,255,255,.09)}
+.hero .rule{background:var(--warm)}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.55);text-transform:uppercase;margin-bottom:12px}
+
+/* ---------- 点阵装饰 ---------- */
+.dots{background-image:radial-gradient(rgba(100,106,115,.16) 1px,transparent 1px);background-size:14px 14px}
+
+/* ---------- 进度与答题 ---------- */
+.progress{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 8px}
+.progress > i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .25s ease}
+.progress.dark{background:rgba(255,255,255,.14)}
+.progress.dark > i{background:#fff}
+.crumb{font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}
+.crumb b{color:var(--ink-2);font-weight:600}
+.scene{font-size:14.5px;line-height:1.75;color:var(--ink-2);border-left:3px solid var(--brand);padding:2px 0 2px 13px;margin:0 0 22px}
+.qstem{font-size:18.5px;line-height:1.68;margin:0 0 20px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:var(--card);
+     border-radius:var(--r);padding:13px 15px;cursor:pointer;font-size:15px;line-height:1.5;transition:.12s}
+.opt:hover{border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt input{appearance:none;margin:0;width:18px;height:18px;border:1.5px solid var(--ink-3);border-radius:50%;flex:0 0 auto}
+.opt.sel input{border-color:var(--brand);border-width:5px}
+
+/* ---------- 对话式结果 ---------- */
+.coach{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:16px 0 22px}
+.coach .who{font-size:12px;letter-spacing:.1em;color:var(--brand);font-weight:600;margin-bottom:10px}
+.ask{margin:34px 0 4px}
+.ask .q{font-size:19px;line-height:1.55;font-weight:600;margin:0 0 2px}
+.ask .why{font-size:13.5px;color:var(--ink-3);margin:0 0 12px}
+.ask + .card{margin-top:8px}
+.dims{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.dimrow{display:grid;grid-template-columns:82px 1fr 52px;gap:12px;align-items:center}
+.dimname{font-size:14px;font-weight:600;line-height:1.35}
+.dimname em{display:block;font-style:normal;font-size:11px;color:var(--ink-3);font-weight:400}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px}
+.dimval{font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.quote{border-left:3px solid var(--brand);padding:3px 0 3px 14px;margin:14px 0;color:var(--ink-2);font-size:15px}
+.actions{counter-reset:a}
+.actions li::marker{color:var(--brand);font-weight:700}
+.hexwrap{display:flex;justify-content:center;padding:4px 0 2px}
+.notpicked{background:var(--warm-soft);border:1px solid rgba(201,105,74,.22);border-radius:var(--r);padding:16px 18px;margin:16px 0}
+.notpicked h3{color:var(--warm)}
+.foot{font-size:12px;line-height:1.75;color:var(--ink-3);margin-top:30px;padding-top:16px;border-top:1px solid var(--line-2)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:8px 8px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+@media (max-width:480px){
+  body{font-size:15.5px;padding:0 14px 40px}
+  h1{font-size:24px} .ask .q{font-size:17.5px}
+  .hero{margin:0 -14px 26px;padding:38px 4px 44px}
+  .dimrow{grid-template-columns:70px 1fr 44px;gap:9px}
+  .wm{font-size:64px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ 引导页 ============ -->
+<section id="s-intro">
+  <div class="hero">
+    <div class="eyebrow">内测版 v1.0.0 · 样本收集中</div>
+    <h1>职业兴趣探索</h1>
+    <div class="rule"></div>
+    <p class="lead">这是一次<b>自我探索</b>，不是一次判定。<br>
+      你会走过六段路，每段问一组关于「具体做什么」的问题；走完之后，你会拿到一张属于你的兴趣形状图——它告诉你你更愿意把时间花在哪类事情上，<b>不</b>告诉你你适合什么职业，也<b>不</b>评估你的能力。</p>
+    <p style="margin-top:22px" id="start"><button class="btn dark" id="btn-start">开始探索</button>
+      <span class="sm" style="margin-left:12px;color:rgba(255,255,255,.6)" id="resume-note"></span></p>
+  </div>
+
+  <div class="wm" style="margin-top:-6px">01</div>
+  <h2>怎么答才准</h2>
+  <div class="rule"></div>
+  <div class="card" style="border-left:3px solid var(--brand)">
+    <p style="margin:0 0 10px"><b>请读这三条，它会直接影响你结果的准确度：</b></p>
+    <ol style="margin:0 0 10px">
+      <li><b>判断的是"我喜欢这个活动吗"，不是"我做得好不好"。</b>每题描述一件具体的工作活动，请按你<b>喜欢这个活动本身</b>的程度打分——不要考虑你会不会做、做得怎么样。</li>
+      <li><b>按理想条件回答，不是按现实条件。</b>请假设机会都摆在面前（没人拦你、钱不是问题、你和同事处得来），判断的是"这样的活动本身，你想不想做"。</li>
+      <li><b>给第一个浮现的念头。</b>不要推敲"哪个答案更聪明"，也不要中途改答案——改答案会让一致性检查失效。</li>
+    </ol>
+    <p class="sm" style="margin:0">这三条不是建议，是这份量表的施测条件的一部分——和题目本身一样，改动它们会让你的分数和别人的分数不再可比。</p>
+  </div>
+
+  <div class="wm" style="margin-top:-6px">02</div>
+  <h2>它会做什么</h2>
+  <div class="rule"></div>
+  <div class="card dots" style="background-color:var(--card)">
+    <ul>
+      <li>68 道题，5 点量表，预计 <b>13 分钟左右</b>，分六关走完。</li>
+      <li>答完得到：六个兴趣类型的相对位置、一张六边形图、以及一份带具体解读的文字报告。</li>
+      <li>每一关结束，你会拿到一个<b>当场就能做的小任务</b>，和一个"到目前为止"的粗略轮廓。</li>
+    </ul>
+  </div>
+
+  <div class="wm">03</div>
+  <h2>你会走过哪六关</h2>
+  <div class="rule"></div>
+  <div class="card" style="padding:6px 20px 16px">
+<!--__LEVELS_HTML__-->
+  </div>
+
+  <div class="wm">04</div>
+  <h2>它不会做什么</h2>
+  <div class="rule"></div>
+  <div class="card">
+    <ul>
+      <li>它<b>不是</b>心理测评，<b>不提供任何诊断</b>，不能替代精神科医师或心理咨询师的意见。</li>
+      <li>它<b>不能</b>预测你的能力、绩效或职业成就。</li>
+      <li>它的结果<b>不得</b>用于招聘录用、晋升或淘汰决策。</li>
+      <li>它现在<b>还没有正式常模</b>——所有分数只与"你自己"比较，不与"中国人"比较。</li>
+    </ul>
+  </div>
+
+  <div class="wm">05</div>
+  <h2>关于你的作答</h2>
+  <div class="rule"></div>
+  <div class="card">
+    <ul>
+      <li>题目改编自美国劳工部公开发布的 O\*NET® 职业兴趣量表，中文由心理学审校人员重新撰写为中文职业情境。</li>
+      <li>作答全部保存在<b>你自己的浏览器里</b>，本页面不会把作答上传到任何服务器。</li>
+      <li>随时可以关掉，下次打开从断点继续。</li>
+      <li>题目中穿插了几道用于检查作答质量的题，它们<b>不打分</b>，只用来发现"乱答"或"前后不一致"。</li>
+    </ul>
+  </div>
+
+  <!-- O*NET Tools Developer License §3(b)(3)：声明须在电子版首屏持续展示，不可折叠 -->
+  <div class="card" style="border-left:3px solid var(--brand);padding:15px 17px">
+    <p class="sm" style="margin:0;line-height:1.72">题目改编自 <b>O*NET® Interest Profiler</b>（O*NET® Career Exploration Tools 之一），由美国劳工部就业与培训管理局（USDOL/ETA）开发。本测评已对上述信息作出修改，<b>USDOL/ETA 未批准、背书或测试这些修改</b>。O*NET® 是 USDOL/ETA 的注册商标。<br><a href="https://www.onetcenter.org/license_toolsdev.html" target="_blank" rel="noopener">O*NET Tools Developer License 全文</a></p>
+  </div>
+
+  <div class="banner" style="background:var(--warm-soft);border:1px solid rgba(201,105,74,.22);border-radius:var(--r);padding:15px 17px;margin:16px 0;font-size:14px;line-height:1.75">
+    <b>请按真实感受作答。</b>这测评最怕的不是"答错"，而是"随手选"。如果某道题不好判断，就按第一反应选，并尽量别中途改答案——中途修改会让一致性检查失效。
+  </div>
+</section>
+
+<!-- ============ 答题页 ============ -->
+<section id="s-quiz" hidden>
+  <div style="padding:20px 0 0">
+    <div class="progress"><i id="pbar"></i></div>
+    <div class="crumb"><span id="qlevel"></span><span id="qidx"></span></div>
+    <p class="scene" id="qscene"></p>
+    <p class="qstem" id="qstem"></p>
+    <div class="opts" id="qopts"></div>
+    <div class="row" style="margin-top:20px">
+      <button class="btn ghost" id="btn-prev">上一题</button>
+      <span class="spacer"></span>
+      <span class="sm" id="qsave"></span>
+      <button class="btn" id="btn-next">下一题</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 关卡结束页 ============ -->
+<section id="s-level" hidden></section>
+
+<!-- ============ 结果页 ============ -->
+<section id="s-result" hidden></section>
+
+<div class="foot" id="foot"></div>
+</div>
+
+<script>
+/*__BANK__*/
+/*__TPL__*/
+</script>
+<script>
+(function(){
+"use strict";
+
+/* ============================ 状态 ============================ */
+var KEY = "riasec-zh:" + BANK.id + ":" + BANK.version;
+var state = { answers:{}, times:{}, order:[], idx:0, startedAt:null, t0:0 };
+
+// 题目 id → 题目对象（state.order 存的是 id，不是下标）
+var BY_ID = {};
+BANK.items.forEach(function(it){ BY_ID[it.id] = it; });
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    var o = JSON.parse(raw);
+    if(o && o.answers){ state.answers=o.answers||{}; state.times=o.times||{}; state.idx=o.idx||0; state.startedAt=o.startedAt||null; }
+  }catch(e){}
+}
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify({
+      answers:state.answers, times:state.times, idx:state.idx,
+      startedAt:state.startedAt
+    }));
+  }catch(e){}
+}
+
+/* ============================ 关卡 ============================ */
+function levelOf(idx){
+  for(var i=0;i<LEVELS.length;i++){
+    if(idx >= LEVELS[i].start && idx < LEVELS[i].start + LEVELS[i].count) return LEVELS[i];
+  }
+  return LEVELS[LEVELS.length-1];
+}
+function levelIndexOf(idx){
+  for(var i=0;i<LEVELS.length;i++){
+    if(idx >= LEVELS[i].start && idx < LEVELS[i].start + LEVELS[i].count) return i;
+  }
+  return LEVELS.length-1;
+}
+
+/* ============================ 计分 ============================ */
+function mean(a){ return a.reduce(function(s,x){return s+x},0)/a.length; }
+function sd(a){
+  if(a.length<2) return 0;
+  var m=mean(a), s=0;
+  for(var i=0;i<a.length;i++) s += (a[i]-m)*(a[i]-m);
+  return Math.sqrt(s/(a.length-1));
+}
+function percentileFromDist(value, dist){
+  if(!dist || !dist.length) return null;
+  var below=0, eq=0;
+  for(var i=0;i<dist.length;i++){ if(dist[i]<value) below++; else if(dist[i]===value) eq++; }
+  return Math.round(((below + 0.5*eq)/dist.length)*1000)/10;
+}
+
+function compute(uptoIdx){
+  // uptoIdx: 只统计前 N 题（关卡结束页用），undefined = 全部
+  var limit = (typeof uptoIdx === "number") ? uptoIdx : state.order.length;
+  var dims = BANK.dimensions.map(function(d){ return d.code; });
+  var raw={}, avg={}, per={}, measured={}, n={};
+
+  dims.forEach(function(c){
+    var s=0, k=0;
+    BANK.items.forEach(function(it){
+      if(it.type==="scored" && it.dim===c && state.answers[it.id]!=null){
+        var pos = state.order.indexOf(it.id);
+        if(pos < limit){ s += state.answers[it.id]; k++; }
+      }
+    });
+    raw[c]=s; avg[c]= k ? s/k : null; measured[c] = k>0; n[c]=k;
+  });
+
+  var mdims = dims.filter(function(c){ return measured[c]; });
+  var avgs = mdims.map(function(c){ return avg[c]; });
+  var m = avgs.length ? mean(avgs) : 0;
+  var sdev = avgs.length>1 ? sd(avgs) : 0;
+
+  var z={}, level={}, rank={}, sorted=[];
+  dims.forEach(function(c){ z[c] = (measured[c] && sdev>0.01) ? (avg[c]-m)/sdev : 0; });
+  mdims.forEach(function(c){ sorted.push(c); });
+  sorted.sort(function(a,b){ return avg[b]-avg[a]; });
+  // 竞赛排名：同分同名次，后续顺延
+  for(var si=0; si<sorted.length; ){
+    var sj=si;
+    while(sj+1<sorted.length && Math.abs(avg[sorted[sj+1]]-avg[sorted[si]])<1e-9) sj++;
+    for(var sk=si; sk<=sj; sk++) rank[sorted[sk]] = si+1;
+    si = sj+1;
+  }
+  dims.forEach(function(c){
+    var zz = z[c];
+    level[c] = !measured[c] ? "L3" : (zz>=1?"L1":zz>=0.4?"L2":zz>-0.4?"L3":zz>-1?"L4":"L5");
+  });
+
+  var cons = sdev>=0.8 ? "high" : sdev>=0.4 ? "mid" : "low";
+
+  dims.forEach(function(c){
+    var dist = (BANK.norm && BANK.norm[c]) || null;
+    per[c] = measured[c] ? percentileFromDist(avg[c], dist) : null;
+  });
+
+  // 作答质量
+  var q = { infreqHits:0, consistency:[], flags:[], durationSec:null };
+  BANK.items.forEach(function(it){
+    if(it.type==="quality" && it.role==="infrequency" && (state.answers[it.id]||0)>=4) q.infreqHits++;
+  });
+  BANK.items.forEach(function(it){
+    if(it.type==="quality" && it.role==="consistency" && it.pairsWith){
+      var a=state.answers[it.pairsWith], b=state.answers[it.id];
+      q.consistency.push({ pair:[it.pairsWith,it.id], diff:(a!=null&&b!=null)?Math.abs(a-b):null });
+    }
+  });
+  var bigDiffs = q.consistency.filter(function(x){ return x.diff!=null && x.diff>=2; }).length;
+  var scoredVals = BANK.items.filter(function(it){ return it.type==="scored"; })
+    .map(function(it){ return state.answers[it.id]; }).filter(function(v){ return v!=null; });
+  var sdAll = scoredVals.length>1 ? sd(scoredVals) : 0;
+  var totalMs = Object.keys(state.times).reduce(function(a,k){ return a+(state.times[k]||0); },0);
+
+  if(q.infreqHits>=2) q.flags.push("低频题命中过多，疑似敷衍或直线作答");
+  if(bigDiffs>=2) q.flags.push("同一活动域的不同表述之间出现明显分歧");
+  if(scoredVals.length>=10 && sdAll<0.8) q.flags.push("全部题目选择集中在同一档");
+  if(totalMs>0 && totalMs<240000) q.flags.push("作答速度异常快（平均每题不足 4 秒）");
+  q.durationSec = Math.round(totalMs/1000);
+  q.sdAll = Math.round(sdAll*100)/100;
+  q.quality = q.flags.length ? "low" : "ok";
+
+  return { dims:dims, raw:raw, avg:avg, per:per, z:z, level:level, rank:rank, measured:measured,
+           order:sorted, sd:sdev, cons:cons, quality:q, answered:Object.keys(state.answers).length };
+}
+
+/* ============================ 六边形 ============================ */
+function hexPoints(vals, R, cx, cy){
+  var pts=[];
+  for(var i=0;i<6;i++){
+    var ang = -Math.PI/2 + i*Math.PI/3;
+    var r = R * Math.max(0.06, Math.min(1, vals[i]));
+    pts.push([cx + r*Math.cos(ang), cy + r*Math.sin(ang)]);
+  }
+  return pts;
+}
+function angAt(i){ return -Math.PI/2 + i*Math.PI/3; }
+function renderHex(res, size){
+  size = size || 320;
+  var cx=size/2, cy=size/2, R=size*0.34;
+  var vals = res.dims.map(function(c){ return res.measured[c] ? (res.avg[c]-1)/4 : 0.02; });
+  var ref = hexPoints([0.5,0.5,0.5,0.5,0.5,0.5], R, cx, cy);
+  var pts = hexPoints(vals, R, cx, cy);
+  var s = '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+size+'" role="img" aria-label="RIASEC 六边形兴趣图">';
+  s += '<polygon points="'+ref.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(" ")+
+       '" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="4 4" stroke-width="1.5"/>';
+  for(var i=0;i<6;i++){
+    var a=angAt(i);
+    s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+
+         '" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/>';
+  }
+  s += '<polygon points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(" ")+
+       '" fill="var(--brand)" fill-opacity=".16" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round"/>';
+  for(var j=0;j<6;j++){
+    var code=res.dims[j], d=dimOf(code), p=pts[j];
+    s += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4.5" fill="var(--c-'+code+')"'+
+         (res.measured[code]?'':' opacity=".28"')+'/>';
+    var lp=[cx+(R+24)*Math.cos(angAt(j)), cy+(R+24)*Math.sin(angAt(j))];
+    s += '<text x="'+lp[0].toFixed(1)+'" y="'+lp[1].toFixed(1)+'" text-anchor="middle" dominant-baseline="middle" '+
+         'font-size="13" font-weight="600" fill="var(--c-'+code+')" opacity="'+(res.measured[code]?'1':'.45')+'">'+code+'</text>';
+    s += '<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+14).toFixed(1)+'" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".6">'+d.name+'</text>';
+  }
+  s += '</svg>';
+  return s;
+}
+function dimOf(c){ for(var i=0;i<BANK.dimensions.length;i++) if(BANK.dimensions[i].code===c) return BANK.dimensions[i]; return null; }
+function nameOf(c){ var d=dimOf(c); return d?d.name:c; }
+
+/* 行动建议：带「原型类型」与「成本」标签 */
+function actionItem(a){
+  return '<li><span class="tag">'+TPL.PROTOTYPE_LABEL[a.p]+'</span> '+
+         '<span class="tag" style="background:var(--line-2);color:var(--ink-3)">'+TPL.COST_LABEL[a.c]+'</span>'+
+         '<div style="margin-top:4px">'+a.t+'</div></li>';
+}
+
+/* ============================ 报告文本 ============================ */
+function buildNarrative(res){
+  var out=[];
+  var top2 = res.order.slice(0,2);
+  var pairKey = top2.slice().sort().join("");
+  var pair = TPL.PAIR_TEXT[pairKey];
+  var pairDist = pair ? pair.dist : 1;
+  var low = res.order[res.order.length-1];
+
+  // ① 教练开场
+  out.push({ kind:"coach", html:
+    '<div class="who">你的探索教练</div>'+
+    '<p>先把最要紧的一句说清楚：<b>你的兴趣形状偏向「'+nameOf(top2[0])+'」与「'+nameOf(top2[1])+'」</b>，而它们排最后的，是「'+nameOf(low)+'」。</p>'+
+    '<p>但我想先打个预防针。分数是<b>相对排序</b>——它只告诉你"你喜欢什么"，不告诉你"你能做什么"。元分析显示，兴趣与职业满意度的相关大约只有 r=.19，和工作绩效的关联也才 .30 左右。<b>所以这张图不是判决书，是一面参照系。</b></p>'+
+    '<p>下面我按你可能会问的顺序讲。你可以只看想看的部分。</p>'
+  });
+
+  // ② 形状
+  out.push({ kind:"ask", q:"你的兴趣形状长什么样？",
+    why:"六个角分别对应六类工作活动偏好，点离中心越远表示你对那类活动越有吸引力。",
+    html:'<div class="hexwrap">'+renderHex(res,340)+'</div>'+
+         '<p class="sm" style="text-align:center">虚线是中间水平参考。这是你六项的相对形状——<b>形状比高低更稳定，也更值得看</b>。</p>'+
+         '<div class="dims">'+res.dims.map(function(c){
+            var d=dimOf(c);
+            return '<div class="dimrow"><div class="dimname" style="color:var(--c-'+c+')">'+c+' '+d.name+'<em>'+d.gloss+'</em></div>'+
+              '<div class="bar"><i style="width:'+Math.round((res.avg[c]-1)/4*100)+'%;background:var(--c-'+c+')"></i></div>'+
+              '<div class="dimval">'+(res.per[c]!=null?('P'+res.per[c]):(res.rank[c]+'/'+res.order.length))+'</div></div>';
+         }).join("")+'</div>'+
+         (pair ? '<div class="quote"><b>你的前两项在六边形上是'+(pairDist===1?"相邻":(pairDist===2?"隔了一个位置":"对角"))+'的。</b>'+pair.text+'</div>' : '')+
+         '<div class="quote">'+TPL.CONSISTENCY_TEXT[res.cons]+'</div>'
+  });
+
+  // ③ 逐维解读
+  out.push({ kind:"ask", q:"每一项分别是什么意思？",
+    why:"六个维度各自的强度，以及它对你意味着什么。",
+    html: res.dims.map(function(c){
+      var lv=res.level[c];
+      return '<h3 style="color:var(--c-'+c+')">'+c+' '+nameOf(c)+' · '+TPL.LEVEL_RULE[lv].label+'</h3>'+
+             '<p>'+TPL.DIM_TEXT[c][lv]+'</p>';
+    }).join("")
+  });
+
+  // ④ 方向（含未选中的）
+  out.push({ kind:"ask", q:"那它对我找方向有什么用？",
+    why:"能指出的方向，以及它明确没有告诉你的事。",
+    html:
+      '<p>基于你现在的形状，值得先去看的方向大致围绕 <b>'+nameOf(top2[0])+'</b> 与 <b>'+nameOf(top2[1])+
+      '</b> 两类活动展开。真正的匹配还要叠加另外两件事：<b>你的能力</b>（这份测评不测），以及<b>你所在行业的实际岗位结构</b>（这份测评也没有数据源）。</p>'+
+      '<div class="notpicked"><h3>它没有告诉你的事</h3>'+
+      '<ul><li><b>能力</b>：偏好不等于擅长。这是这份测评最大的盲区，也是为什么它不能单独用来做职业决定。</li>'+
+      '<li><b>行业现实</b>：即使某类活动很吸引你，那个岗位的薪资、门槛、供给量也未必匹配。</li>'+
+      '<li><b>终点</b>：分数不会告诉你"你该做什么"。它只提供一个值得优先验证的假设。</li>'+
+      '<li><b>变化</b>：兴趣会变。这份结果是今天的一张快照。</li></ul></div>'+
+      '<p class="sm">下一步建议：把上面两个方向各找 <b>3 个真实的岗位</b>，看 JD 里的日常任务你读起来是"想试试"还是"能忍受"。'+
+      '这个动作比再测一次别的量表有用得多。</p>'
+  });
+
+  // ⑤ 行动
+  var acts=[TPL.ACTION_TEXT[top2[0]].use, TPL.ACTION_TEXT[top2[1]].use];
+  if(low!==top2[0] && low!==top2[1]) acts.push(TPL.ACTION_TEXT[low].fix);
+  acts.push(TPL.ACTION_TEXT.general[0]);
+  out.push({ kind:"ask", q:"接下来 30 天，我具体做什么？",
+    why:"三条可以今天就开始的动作，以及两条更长期的事。",
+    html:'<ol class="actions">'+acts.slice(0,3).map(actionItem).join("")+'</ol>'+
+         '<p class="sm">另外两件长期的事：'+TPL.ACTION_TEXT.general[1].t+'</p>'+
+         '<p class="sm">'+TPL.ACTION_TEXT.general[2].t+'</p>'+
+         '<div class="quote" style="border-left-color:var(--warm)">如果你隔几天用同样的题再做一次，两次的差距会告诉你这个画像稳不稳定——'+
+         '这比任何单次结论都更值得参考，也比多测一套量表更有用。</div>'+
+         '<div class="card" style="border-left:3px solid var(--warm);margin-top:18px">'+
+         '<h3 style="color:var(--warm)">'+TPL.TURNING_POINT.q+'</h3>'+
+         '<p style="font-size:15px">'+TPL.TURNING_POINT.hint+'</p>'+
+         '<p class="sm" style="margin:0">'+TPL.TURNING_POINT.why+'</p>'+
+         '<p class="sm" style="margin:8px 0 0"><b>'+TPL.TURNING_POINT.note+'</b></p></div>'
+  });
+
+  // ⑥ 边界（必须出现在结果页本身——这是最常被截图分享的一页）
+  out.push({ kind:"ask", q:"这份结果能说明什么、不能说明什么？",
+    why:"把话说清楚，是为了让你更敢用它。",
+    html:'<ul style="font-size:15px">'+TPL.BOILERPLATE.disclaimer.map(function(d){return '<li>'+d+'</li>';}).join("")+'</ul>'+
+         '<p class="sm">如果你想核对原始数据或复测，下面可以导出逐题作答。</p>'
+  });
+
+  return out;
+}
+
+/* ============================ 分享卡 ============================ */
+function drawShareCard(res){
+  var W=1080,H=1350,S=2;
+  var cv=document.createElement("canvas"); cv.width=W*S; cv.height=H*S;
+  var g=cv.getContext("2d"); g.scale(S,S);
+  var FONT='"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+
+  // 夜色底
+  var grad=g.createLinearGradient(0,0,W*0.4,H);
+  grad.addColorStop(0,"#0E0C16"); grad.addColorStop(.62,"#221C31"); grad.addColorStop(1,"#2E2743");
+  g.fillStyle=grad; g.fillRect(0,0,W,H);
+  // 点阵
+  g.fillStyle="rgba(255,255,255,.10)";
+  for(var yy=40; yy<H-140; yy+=22) for(var xx=40; xx<W-40; xx+=22){ g.beginPath(); g.arc(xx,yy,1.1,0,Math.PI*2); g.fill(); }
+  // 暖色光晕
+  var rg=g.createRadialGradient(W-120,90,10,W-120,90,380);
+  rg.addColorStop(0,"rgba(201,105,74,.34)"); rg.addColorStop(1,"rgba(201,105,74,0)");
+  g.fillStyle=rg; g.beginPath(); g.arc(W-120,90,380,0,Math.PI*2); g.fill();
+
+  g.textAlign="left";
+  g.fillStyle="rgba(255,255,255,.62)"; g.font="500 20px "+FONT;
+  g.fillText("职业兴趣探索 · RIASEC 六型 · 内测版", 72, 96);
+  g.fillStyle="#fff"; g.font="700 50px "+FONT;
+  var top2=res.order.slice(0,2);
+  g.fillText(nameOf(top2[0])+" × "+nameOf(top2[1]), 72, 190);
+  g.fillStyle="rgba(255,255,255,.80)"; g.font="21px "+FONT;
+  g.fillText("你在六项兴趣中，"+nameOf(top2[0])+"排第 1，"+nameOf(top2[1])+"排第 2。", 72, 232);
+
+  // 六边形
+  var cx=540, cy=610, R=235;
+  function pt(i,r){ var a=angAt(i); return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; }
+  g.strokeStyle="rgba(255,255,255,.16)"; g.lineWidth=2; g.setLineDash([7,7]);
+  g.beginPath(); for(var i=0;i<6;i++){var p=pt(i,R); i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);} g.closePath(); g.stroke(); g.setLineDash([]);
+  for(var i=0;i<6;i++){ var a=pt(i,R), b=pt(i,0); g.strokeStyle="rgba(255,255,255,.10)"; g.lineWidth=1.5;
+    g.beginPath(); g.moveTo(b[0],b[1]); g.lineTo(a[0],a[1]); g.stroke(); }
+  var COL={R:"#E0836A",I:"#7FA9DC",A:"#BD94D8",S:"#6DC7A0",E:"#DCB96A",C:"#9AA2B2"};
+  var pts=[];
+  for(var j=0;j<6;j++){ var code=res.dims[j], r=R*Math.max(.06,Math.min(1,(res.avg[code]-1)/4)); pts.push(pt(j,r)); }
+  g.beginPath(); pts.forEach(function(p,i){ i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]); }); g.closePath();
+  g.fillStyle="rgba(255,255,255,.14)"; g.fill();
+  g.strokeStyle="#7FD8BE"; g.lineWidth=3.5; g.stroke();
+  g.font="700 26px "+FONT; g.textAlign="center";
+  res.dims.forEach(function(code,j){ var p=pts[j]; g.fillStyle=COL[code]; g.beginPath(); g.arc(p[0],p[1],9,0,Math.PI*2); g.fill(); });
+  g.font="600 22px "+FONT;
+  res.dims.forEach(function(code,j){ var p=pt(j,R+40);
+    g.fillStyle=COL[code]; g.fillText(code, p[0], p[1]);
+    g.font="15px "+FONT; g.fillStyle="rgba(255,255,255,.62)"; g.fillText(dimOf(code).name, p[0], p[1]+20); g.font="600 22px "+FONT; });
+
+  // 分数条
+  var y=940;
+  g.textAlign="left"; g.font="18px "+FONT;
+  res.dims.forEach(function(code){
+    g.fillStyle="rgba(255,255,255,.85)"; g.fillText(code+" "+dimOf(code).name, 72, y);
+    var bw=560, bx=250, by=y-14;
+    g.fillStyle="rgba(255,255,255,.14)"; g.beginPath(); g.roundRect(bx,by,bw,10,5); g.fill();
+    g.fillStyle=COL[code]; g.beginPath(); g.roundRect(bx,by,bw*Math.max(.02,(res.avg[code]-1)/4),10,5); g.fill();
+    g.fillStyle="rgba(255,255,255,.55)"; g.font="15px "+FONT; g.fillText(res.raw[code]+"/50", bx+bw+16, y);
+    g.font="18px "+FONT; y+=42;
+  });
+
+  g.fillStyle="rgba(255,255,255,.55)"; g.font="15px "+FONT;
+  g.fillText("自我报告式兴趣倾向测量 · 不代表能力高低 · 非心理诊断 · 不用于招聘决策", 72, H-116);
+  g.fillText("题目改编自 O*NET® Interest Profiler（USDOL/ETA）· 已改编，USDOL/ETA 未批准、背书或测试这些修改", 72, H-88);
+  g.fillText("O*NET® is a trademark of USDOL/ETA. Used under the O*NET Tools Developer License. 内测样本收集中", 72, H-60);
+  return cv;
+}
+
+/* ============================ 导出 ============================ */
+function download(blob, name){
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},1200);
+}
+function exportAnswers(res){
+  var rows=["item_id,theme,type,dim,stem,response,label,ms"];
+  BANK.items.forEach(function(it){
+    var v=state.answers[it.id];
+    rows.push([it.id, it.theme||"", it.type, it.dim||"", '"'+String(it.stem).replace(/"/g,'""')+'"',
+      v==null?"":v, v==null?"":BANK.responseScale.labels[v-1], state.times[it.id]||0].join(","));
+  });
+  download(new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv;charset=utf-8"}),"riasec-zh-answers.csv");
+}
+
+/* ============================ 渲染 ============================ */
+function show(which){
+  ["intro","quiz","level","result"].forEach(function(s){
+    document.getElementById("s-"+s).hidden = (s!==which);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderResult(){
+  var res=compute();
+  var q=res.quality;
+  var h=[];
+
+  h.push('<div style="padding:24px 0 0">');
+  h.push('<span class="tag warn">内测版 v1.0.0</span><span class="tag">样本收集中 · 尚无正式常模</span>');
+  h.push('</div>');
+  h.push('<div class="wm" style="margin-top:6px">✦</div>');
+  h.push('<h2 style="font-size:25px;margin:2px 0 4px">你的兴趣形状</h2>');
+  h.push('<p class="muted" style="font-size:14.5px">职业兴趣探索（RIASEC 六型）· 六关走完了。下面按你可能会问的顺序讲。</p>');
+
+  if(q.quality==="low"){
+    h.push('<div class="banner" style="background:var(--warm-soft);border:1px solid rgba(201,105,74,.24);border-radius:var(--r);padding:15px 17px;margin:18px 0;font-size:14px;line-height:1.75">'+
+      '<b>先看这个：本次作答的一致性偏低。</b><br>'+TPL.BOILERPLATE.qualityNote.low+
+      '<br><span class="sm">提示：'+q.flags.join("；")+'（本次作答用时 '+q.durationSec+' 秒）</span></div>');
+  }else{
+    h.push('<p class="sm">作答质量：正常（用时 '+q.durationSec+' 秒）</p>');
+  }
+
+  buildNarrative(res).forEach(function(sec){
+    if(sec.kind==="coach"){
+      h.push('<div class="coach">'+sec.html+'</div>');
+    }else{
+      h.push('<div class="ask"><p class="q">'+sec.q+'</p><p class="why">'+sec.why+'</p></div>');
+      h.push('<div class="card">'+sec.html+'</div>');
+    }
+  });
+
+  // 分数明细
+  h.push('<div class="ask"><p class="q">原始数据</p><p class="why">如果你想自己核对或复测。</p></div>');
+  h.push('<div class="card"><table><thead><tr><th>维度</th><th>原始分</th><th>相对位置</th><th>等级</th></tr></thead><tbody>');
+  res.dims.forEach(function(c){
+    h.push('<tr><td>'+c+' '+nameOf(c)+'</td><td>'+res.raw[c]+' / 50</td><td>'+
+      (res.per[c]!=null ? ('第 '+res.per[c]+' 百分位') : ('你六项中第 '+res.rank[c]))+'</td><td>'+
+      TPL.LEVEL_RULE[res.level[c]].label+'</td></tr>');
+  });
+  h.push('</tbody></table><p class="sm" style="margin-top:12px">'+
+    '原始分 = 该维度 10 道题之和（每题 1–5 分）。等级由你在自己六项中的相对位置决定（z 值分档），不依赖外部常模。</p></div>');
+
+  // 操作
+  h.push('<div class="ask"><p class="q">接下来</p></div>');
+  h.push('<div class="card"><div class="row">');
+  h.push('<button class="btn" id="btn-share">下载分享卡（PNG）</button>');
+  h.push('<button class="btn ghost" id="btn-export">导出我的作答（CSV）</button>');
+  h.push('<button class="btn ghost" id="btn-retry">重新走一遍</button>');
+  h.push('</div><p class="sm" style="margin-top:12px">如果你想把这份结果纳入我们的样本研究，请在导出后把 CSV 发到我们的收集邮箱；'+
+    '我们会在 24–48 小时内处理删除请求。这份结果页面<b>不会</b>自动上传任何数据。</p></div>');
+
+  // 署名
+  h.push('<div class="ask"><p class="q">量表来源与授权</p></div>');
+  h.push('<div class="card">'+TPL.ATTRIBUTION.onetFull.map(function(p){
+      return '<p style="font-size:13.5px;line-height:1.75;margin:0 0 10px">'+p+'</p>'; }).join("")+
+    '<p style="font-size:13px;color:var(--ink-3)">'+TPL.ATTRIBUTION.ipipNote+'</p></div>');
+
+  var el=document.getElementById("s-result");
+  el.innerHTML=h.join("");
+
+  document.getElementById("btn-share").onclick=function(){
+    var cv=drawShareCard(res);
+    cv.toBlob(function(b){ if(b) download(b,"riasec-zh-card.png"); }, "image/png");
+  };
+  document.getElementById("btn-export").onclick=function(){ exportAnswers(res); };
+  document.getElementById("btn-retry").onclick=function(){
+    if(!confirm("清空本次作答，重新开始？")) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  };
+
+  document.getElementById("foot").innerHTML =
+    '本页面全部计算在你的浏览器中完成，不上传任何作答数据。<br>'+TPL.ATTRIBUTION.onetFooter;
+
+  show("result");
+}
+
+/* ============================ 关卡结束页 ============================ */
+function renderLevelDone(levelIdx){
+  var L = LEVELS[levelIdx];
+  var res = compute(L.start + L.count);
+  var h=[];
+
+  h.push('<div style="padding:24px 0 0">');
+  h.push('<div class="eyebrow" style="color:var(--ink-3)">第 '+(levelIdx+1)+' / '+LEVELS.length+' 关</div>');
+  h.push('<div class="wm" style="margin-top:2px">'+String(levelIdx+1).padStart(2,"0")+'</div>');
+  h.push('<h2 style="font-size:26px;margin:2px 0 6px">'+L.name+' · 走完了</h2>');
+  h.push('<p class="muted" style="font-size:15px">'+L.subtitle+'</p>');
+  h.push('<div class="rule"></div>');
+
+  h.push('<div class="card"><p>'+L.difficulty+'</p></div>');
+
+  // 累积轮廓
+  h.push('<div class="ask"><p class="q">到目前为止，你的轮廓长什么样？</p><p class="why">每一关的题目都覆盖了多个维度，所以这里能看到一个初步形状。</p></div>');
+  h.push('<div class="card"><div class="hexwrap">'+renderHex(res,300)+'</div>');
+  h.push('<div class="dims">'+res.dims.map(function(c){
+      var d=dimOf(c);
+      return '<div class="dimrow"><div class="dimname" style="color:var(--c-'+c+')">'+c+' '+d.name+'</div>'+
+        '<div class="bar"><i style="width:'+(res.measured[c]?Math.round((res.avg[c]-1)/4*100):0)+'%;background:var(--c-'+c+')"></i></div>'+
+        '<div class="dimval">'+(res.measured[c]?(res.rank[c]+'/'+res.order.length):'未测')+'</div></div>';
+     }).join("")+'</div>');
+  h.push('<p class="sm" style="margin-top:14px">⚠️ 这个轮廓还很粗糙——有些维度到现在只答了一两题。它会随着后面的关卡明显变化，现在别下结论。</p></div>');
+
+  // 现场作业
+  h.push('<div class="ask"><p class="q">这一关的现场作业</p><p class="why">花一分钟，让这一关不只是被答完。</p></div>');
+  h.push('<div class="card" style="border-left:3px solid var(--warm)"><p style="font-size:16px;margin:0 0 10px">'+L.microTask+'</p>'+
+    '<p class="sm" style="margin:0">做不做都行——它不会影响你的分数，只影响你之后对自己这份结果的信任程度。</p></div>');
+
+  // 继续
+  var next = LEVELS[levelIdx+1];
+  h.push('<div class="row" style="margin:26px 0 10px">');
+  if(next){
+    h.push('<button class="btn" id="btn-nextlevel">进入第 '+(levelIdx+2)+' 关 · '+next.name+'</button>');
+    h.push('<span class="sm">还剩 '+state.order.length+' 题</span>');
+  }else{
+    h.push('<button class="btn" id="btn-nextlevel">看看完整结果</button>');
+    h.push('<span class="sm">六关都走完了</span>');
+  }
+  h.push('</div>');
+
+  document.getElementById("s-level").innerHTML=h.join("");
+  document.getElementById("btn-nextlevel").onclick=function(){
+    if(next){ state.idx = next.start; save(); renderQuestion(); }
+    else { renderResult(); }
+  };
+  show("level");
+}
+
+/* ============================ 答题交互 ============================ */
+function renderQuestion(){
+  var id = state.order[state.idx];
+  var it = BY_ID[id];
+  if(!it){ renderResult(); return; }
+  var L = levelOf(state.idx);
+
+  document.getElementById("qlevel").innerHTML = '<b>'+L.name+'</b> · '+L.subtitle;
+  document.getElementById("qidx").textContent = "第 "+(state.idx+1)+" / "+state.order.length+" 题";
+  document.getElementById("qscene").textContent = L.scene;
+  document.getElementById("qstem").textContent = it.stem;
+
+  var opts=document.getElementById("qopts");
+  opts.innerHTML="";
+  BANK.responseScale.labels.forEach(function(lab,idx){
+    var v=idx+1;
+    var el=document.createElement("label");
+    el.className="opt"+(state.answers[it.id]===v?" sel":"");
+    el.innerHTML='<input type="radio" name="q" value="'+v+'"'+(state.answers[it.id]===v?" checked":"")+'><span>'+lab+'</span>';
+    el.querySelector("input").onchange=function(){
+      state.answers[it.id]=v;
+      state.times[it.id]=(state.times[it.id]||0)+(Date.now()-state.t0);
+      state.t0=Date.now();
+      save();
+      Array.prototype.forEach.call(opts.children,function(c){c.classList.remove("sel");});
+      el.classList.add("sel");
+      document.getElementById("qsave").textContent="已保存";
+      setTimeout(function(){ next(); }, 240);
+    };
+    opts.appendChild(el);
+  });
+
+  var inLevel = state.idx - L.start;
+  document.getElementById("pbar").style.width = ((inLevel+1)/L.count*100)+"%";
+  document.getElementById("btn-prev").disabled = state.idx===0;
+  document.getElementById("btn-next").textContent = (state.idx===state.order.length-1) ? "查看结果" : "下一题";
+  state.t0=Date.now();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function next(){
+  if(state.idx < state.order.length-1){
+    var prevLevel = levelIndexOf(state.idx);
+    state.idx++;
+    var curLevel = levelIndexOf(state.idx);
+    save();
+    if(curLevel!==prevLevel){ renderLevelDone(prevLevel); return; }
+    renderQuestion();
+  } else { save(); renderResult(); }
+}
+function prev(){
+  if(state.idx>0){
+    var curLevel=levelIndexOf(state.idx);
+    state.idx--;
+    if(levelIndexOf(state.idx)!==curLevel){ renderQuestion(); return; }
+    save(); renderQuestion();
+  }
+}
+
+/* ============================ 启动 ============================ */
+function init(){
+  load();
+  state.order = ITEM_ORDER.slice();
+
+  var answered=Object.keys(state.answers).length;
+  if(answered>0){
+    document.getElementById("resume-note").textContent="检测到未完成的作答（"+answered+"/"+state.order.length+"），可继续";
+    document.getElementById("btn-start").textContent="继续探索";
+  }
+  document.getElementById("btn-start").onclick=function(){
+    if(!state.startedAt) state.startedAt=Date.now();
+    show("quiz"); renderQuestion();
+  };
+  document.getElementById("btn-next").onclick=next;
+  document.getElementById("btn-prev").onclick=prev;
+}
+
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+</script>
+</body>
+</html>

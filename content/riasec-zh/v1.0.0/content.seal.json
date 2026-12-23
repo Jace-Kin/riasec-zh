@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "sha256": "ec503b97b884de531d5214539e9f79039145c02ddfd25b8d7ab4e88ae495f963",
+  "itemCount": 68,
+  "sealedAt": "2026-12-23T11:08:16.956Z",
+  "note": "题干内容封印。改动 items.json 中任何题目的 stem / type / dim / pairDim / pairsWith 后，必须提升 items.json 的 version 并重新运行本脚本；否则构建会失败。依据 Standards for Educational and Psychological Testing (2014) 4.24/4.25/6.2。"
+}

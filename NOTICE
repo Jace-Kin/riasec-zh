@@ -1,0 +1,121 @@
+# NOTICE · 第三方内容署名与授权
+
+本文件是 O\*NET Tools Developer License 所要求的署名与免责声明的正式载体，
+同时说明本仓库中其他第三方内容的授权状态。
+
+---
+
+## 一、O\*NET Interest Profiler（测评题目）
+
+本仓库 `content/riasec-zh/v1.0.0/items.json` 中 60 道计分题的**活动域结构**改编自：
+
+> **O\*NET® Interest Profiler**（Short Form，60 题）
+> 属于 **O\*NET® Career Exploration Tools**
+> 由 **U.S. Department of Labor, Employment and Training Administration (USDOL/ETA)** 开发
+
+### 授权依据
+
+> O\*NET Tools Developer License
+> <https://www.onetcenter.org/license_toolsdev.html>
+> （总页：<https://www.onetcenter.org/license_tools.html>）
+
+### 署名（必须随作品出现）
+
+```
+This page includes information from the O*NET Career Exploration Tools
+by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA).
+Used under the O*NET Tools Developer License.
+O*NET® is a trademark of USDOL/ETA.
+
+[项目名称] has modified all or some of this information.
+USDOL/ETA has not approved, endorsed, or tested these modifications.
+```
+
+中文对应表述：
+
+> 本页面包含来自 **O\*NET® Career Exploration Tools** 的信息，
+> 该工具由**美国劳工部就业与培训管理局（USDOL/ETA）**开发。
+> 依 **O\*NET Tools Developer License** 使用。
+> **O\*NET® 是 USDOL/ETA 的注册商标。**
+>
+> **本项目已对上述信息作出修改。USDOL/ETA 未批准、背书或测试这些修改。**
+
+### 改动说明
+
+- **修改范围**：
+  1. 60 道计分题的题干——保留原题所测的**工作活动域**，题干由中文心理学审校人员**独立撰写**为中文职业情境（**非逐句翻译**）；
+  2. 计分规则、报告解读文案、界面与全部视觉实现——均为本项目自研；
+  3. 新增 8 道**作答质量检测题**（4 道低频活动题 + 4 道语义一致性题），为本项目原创，不计入维度分数。
+- **未修改**：六型结构的定义、量表方向与解释逻辑。
+
+### 责任限制
+
+> As such, USDOL/ETA will not be liable to any third party or end-user for any damages
+> arising out of or from the use or misuse of the modified O\*NET Career Exploration Tools
+> or any products incorporating or containing the modified O\*NET Career Exploration Tools.
+
+### 商标使用规范
+
+- 必须显示 **®**；
+- **O\*NET 只能作形容词**，后接通用名称（例如 "O\*NET® Interest Profiler"），
+  **不得**作名词或动词，**不得**使用所有格或复数形式；
+- **不得暗示 USDOL/ETA 对本项目的背书或认可**；
+- **不得**使用 "O\*NET® Interest Profiler" 作为本项目的产品名。
+
+### 无隶属声明
+
+> 本项目与 USDOL/ETA 无隶属、授权或背书关系。
+> 本项目与 The Myers-Briggs Company、Gallup, Inc. 等亦无任何关联。
+
+### 联系渠道
+
+改动说明与免责声明的可获取通道（含联系邮箱与邮寄地址）：
+见 [privacy.html](site/pages/privacy.html) 与 [method.html#sources](site/pages/method.html) 的「量表来源与授权」章节。
+
+---
+
+## 二、IPIP · International Personality Item Pool（人格条目池）
+
+本项目后续引入人格量表时，将使用 **IPIP（International Personality Item Pool）** 的公共领域条目。
+
+> IPIP 处于**公共领域（public domain）**：可自由复制、修改、翻译并用于任何用途
+> （含商业用途），无需事先许可或付费，仅要求署名。
+> <https://ipip.ori.org/newPermission.htm>
+
+建议署名格式：
+
+> 题目基于公开发布的 **IPIP-NEO-120**（International Personality Item Pool NEO-120）的中文译介版本改编。
+> 原题作者：John A. Johnson。量表结构依据 McCrae, R. R., & Costa, P. T., Jr. (1992)。
+> 引用：Lewis R. Goldberg, L. R., et al. (2006). *Journal of Research in Personality*, 40, 84–96.
+
+---
+
+## 三、本项目原创内容
+
+以下内容版权归本项目贡献者，按 [LICENSE](LICENSE) 的 MIT 许可发布：
+
+- 构建与测试脚本（`tools/`）
+- 站点模板与界面实现（`site/`、`src/`）
+- 单文件测评页模板（`src/app.template.html`）
+- 报告模板文案库（`content/riasec-zh/v1.0.0/report-templates.js`）
+- 六关主题定义与现实任务（`content/riasec-zh/v1.0.0/themes.json`）
+- 8 道作答质量检测题（原创）
+- 全部项目文档（`docs/`、`*.md`）
+
+---
+
+## 四、数据来源（非再分发，仅引用）
+
+- **O\*NET 官方 PDF**：`https://www.onetcenter.org/dl_tools/ipsf/Interest_Profiler.pdf`
+  （美国联邦政府作品，公开可取；本仓库的构建脚本 `tools/fetch-onet-ip.mjs` 会在本地拉取，
+  **不将原始 PDF 提交进版本库**）
+- **O\*NET 数据库**：<https://www.onetcenter.org/database.html>（CC BY 4.0）
+- **中国《职业分类大典（2022 年版）》**：人社部发〔2022〕68 号，公开文件
+- **GB/T 45253-2025**《互联网心理服务 心理测评服务通用规范》：中国标准出版社出版，本仓库仅引用其名称与相关方法学要求，**不复制其文本**
+
+---
+
+## 五、第三方商标（仅作识别，不构成授权或背书）
+
+O\*NET®、Myers-Briggs Type Indicator®、CliftonStrengths®、GALLUP® 等商标归其各自权利人所有。
+本项目**不使用**上述任何商标作为标识，也**不提供**相应权利人的官方测评或解读服务。

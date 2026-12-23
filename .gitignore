@@ -1,0 +1,31 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-site/
+reports/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 调研过程文件（原始 PDF、一次性抓取脚本）
+.research/
+
+# 工具/代理运行状态
+.mimosa/
+.playwright-mcp/
+
+# ---------- 真实样本数据：绝不进版本库 ----------
+# 答卷属敏感个人信息（原始作答 + 分层变量），只留本地
+data/*.csv
+data/raw/
+data/responses.csv
+data/retest.csv
+data/preview/
+!data/synthetic.csv
+!data/synthetic-retest.csv
+
+# 本地密钥
+.env
+.env.*
+!.env.example

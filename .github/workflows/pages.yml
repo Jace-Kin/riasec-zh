@@ -1,0 +1,54 @@
+name: build & deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 最小权限：只读源码 + 可写 Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同组并发，避免两次部署互相覆盖
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 无 npm 依赖：所有脚本只用 Node 内置模块
+      - name: 构建（单文件测评页 + 静态站点）
+        run: npm run build
+        env:
+          # GitHub Pages 站点位于仓库子路径下。
+          # 站点内部链接全部使用相对路径，因此子路径部署无需改动任何内容。
+          SITE_URL: https://archjasonchenz-design.github.io/riasec-zh
+
+      - name: 校验（链路断言 / 站点断言 / 题库封印 / 违禁词）
+        run: npm test
+        env:
+          SITE_URL: https://archjasonchenz-design.github.io/riasec-zh
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
