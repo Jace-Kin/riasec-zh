@@ -15,8 +15,10 @@
     "seal": "node tools/seal.mjs",
     "seal:check": "node tools/seal.mjs --check",
     "questionnaire": "node tools/export-questionnaire.mjs",
-    "analyze": "python tools/analyze.py --data data/responses.csv --retest data/retest.csv",
-    "synthetic": "python tools/make-synthetic-data.py",
+    "analyze": "node tools/run-analysis.mjs --data data/responses.csv --retest data/retest.csv",
+    "analyze:demo": "node tools/run-analysis.mjs --data data/synthetic.csv --retest data/synthetic-retest.csv",
+    "analyze:py": "python tools/analyze.py --data data/responses.csv",
+    "synthetic": "node tools/make-synthetic.mjs",
     "verify:design": "node tools/verify-design.mjs"
   },
   "engines": {

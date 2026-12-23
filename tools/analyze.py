@@ -1,15 +1,24 @@
 #!/usr/bin/env python
-"""RIASEC 中文版 · 样本分析管线
+"""RIASEC 中文版 · 样本分析管线（纯计算，不落盘）
 
     python tools/analyze.py --data data/responses.csv [--retest data/retest.csv]
 
 只依赖 numpy（其余全部用标准库），可在任何装了 numpy 的机器上直接跑。
 
-产出
-    reports/analysis-report.md      人读的分析报告
-    reports/item-stats.csv          每题的统计量与修订建议
-    reports/norm.json               初版参照分布（可直接回填 items.json 的 norm 字段）
-    reports/quality.csv             作答质量标记（保留全部样本，不静默剔除）
+本脚本**只做计算**：所有结果以一份 JSON 打到 stdout，文件由 Node 包装器
+（tools/run-analysis.mjs）负责落盘。这样分工的好处是——
+分析逻辑保持纯函数、可单测；写文件的那一层可以统一做路径与编码校验。
+
+stdout
+    一个 JSON 对象：
+      report         分析报告正文（Markdown）
+      quality        作答质量标记（逐样本）
+      item_stats     每题的 item-total 相关与修订建议
+      norm           初版参照分布（可直接回填 items.json 的 norm 字段）
+      items_writeback  为 null；若传了 --write-norm，则为写回 items.json 所需的完整题库对象
+
+stderr
+    过程日志（与 stdout 的 JSON 分离，便于管道使用）
 
 设计原则
     - 样本质量标记与统计结论分开：先标质量，再按预设规则分析，剔除规则事先写死，不事后挑数据
@@ -25,61 +34,19 @@ import math
 import os
 import sys
 from datetime import datetime, timezone, timedelta
-from pathlib import Path
 
 import numpy as np
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
-
-def _under(base: Path, target: Path) -> bool:
-    """target 是否位于 base 之内（防止 ../ 逃逸）。"""
-    try:
-        target.relative_to(base)
-        return True
-    except ValueError:
-        return False
-
-
-def safe_write_path(base: Path, filename: str) -> Path:
-    """输出文件必须落在 base 目录之内，且 filename 必须是纯文件名。"""
-    if os.path.basename(filename) != filename:
-        raise SystemExit(f"拒绝：输出文件名必须是纯文件名，收到 {filename!r}")
-    base_abs = Path(base).resolve()
-    target = (base_abs / filename).resolve()
-    if not _under(base_abs, target):
-        raise SystemExit(f"拒绝写出到 {base_abs} 之外：{target}")
-    return target
-
-
-def resolve_outdir(raw) -> Path:
-    """把 --outdir 规范化：拒绝含 '..' 的路径，解析为绝对路径并确保存在。"""
-    parts = Path(str(raw)).parts
-    if ".." in parts:
-        raise SystemExit(f"拒绝：输出目录不得包含 '..'：{raw}")
-    d = Path(str(raw)).expanduser().resolve()
-    d.mkdir(parents=True, exist_ok=True)
-    return d
-
-
-def safe_content_file(p) -> Path:
-    """只允许改写项目 content/ 目录内的题库文件。"""
-    target = Path(p).resolve()
-    if not _under((PROJECT_ROOT / "content").resolve(), target):
-        raise SystemExit(f"拒绝改写 content/ 之外的题库文件：{target}")
-    return target
-
-
-def safe_data_file(p) -> Path:
-    """只允许在项目 data/ 目录内写文件（合成数据与真实样本都属敏感资产）。"""
-    target = Path(p).resolve()
-    if not _under((PROJECT_ROOT / "data").resolve(), target):
-        raise SystemExit(f"拒绝写出到 data/ 之外：{target}")
-    return target
-
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ITEMS_PATH = os.path.join(ROOT, "content", "riasec-zh", "v1.0.0", "items.json")
+ITEMS_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "content", "riasec-zh", "v1.0.0", "items.json",
+)
 CST = timezone(timedelta(hours=8))
+
+
+def log(msg):
+    """过程日志走 stderr，避免污染 stdout 上的 JSON。"""
+    print(msg, file=sys.stderr)
 
 
 # ---------------------------------------------------------------- 输入
@@ -315,40 +282,26 @@ def quality_flags(ids, X, item_meta, cols, total_ms=None):
 
 # ---------------------------------------------------------------- 主流程
 def main():
-    ap = argparse.ArgumentParser(description="RIASEC 中文版样本分析")
+    ap = argparse.ArgumentParser(description="RIASEC 中文版样本分析（纯计算，结果以 JSON 打到 stdout）")
     ap.add_argument("--data", required=True, help="主样本 CSV（宽表）")
     ap.add_argument("--retest", help="重测样本 CSV（宽表，含相同的 id 列）")
     ap.add_argument("--items", default=ITEMS_PATH)
-    ap.add_argument("--outdir", default=os.path.join(ROOT, "reports"))
     ap.add_argument("--write-norm", action="store_true", help="把初版参照分布写回 items.json")
     ap.add_argument("--min-quality", default="ok", choices=["ok", "all"],
                     help="ok=只用质量合格样本做统计；all=全部")
     args = ap.parse_args()
 
-    # 路径一律在此处规范化并校验；后续写入处不再直接引用 args.*
-    OUT_DIR = resolve_outdir(args.outdir)
-    ITEMS_IN = Path(args.items).resolve()
-    ITEMS_WRITE = safe_content_file(args.items) if args.write_norm else None
-    # 全部输出路径在此一次性算好并校验，写入处只引用常量
-    OUT_FILES = {
-        "quality": safe_write_path(OUT_DIR, "quality.csv"),
-        "item_stats": safe_write_path(OUT_DIR, "item-stats.csv"),
-        "norm": safe_write_path(OUT_DIR, "norm.json"),
-        "report": safe_write_path(OUT_DIR, "analysis-report.md"),
-    }
-
-    with open(ITEMS_IN, encoding="utf-8") as f:
+    with open(args.items, encoding="utf-8") as f:
         bank = json.load(f)
     item_meta = bank["items"]
     item_ids = [m["id"] for m in item_meta]
     dims = [d["code"] for d in bank["dimensions"]]
-    dim_of = {m["id"]: m.get("dim") for m in item_meta}
 
     stamp = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
 
     ids, X, cols = load_wide(args.data, item_ids, ["id", "序号", "编号", "respondent", "提交id"],
                               order_hint=item_ids)
-    print(f"读入 {len(ids)} 份答卷，{X.shape[1]} 列题目（匹配到 {len(cols)} 道）")
+    log(f"读入 {len(ids)} 份答卷，{X.shape[1]} 列题目（匹配到 {len(cols)} 道）")
 
     # 作答时长：若表里有时间列则用，否则留空
     total_ms = None
@@ -356,15 +309,11 @@ def main():
     # 质量标记
     qrows = quality_flags(ids, X, item_meta, cols, total_ms)
     bad = {r["id"] for r in qrows if r["tier"] == "low"}
-    with open(safe_write_path(OUT_DIR, "quality.csv"), "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=list(qrows[0].keys()))
-        w.writeheader()
-        w.writerows(qrows)
 
     keep_idx = list(range(len(ids)))
     if args.min_quality == "ok" and bad:
         keep_idx = [i for i, rid in enumerate(ids) if rid not in bad]
-        print(f"质量标记为低的 {len(bad)} 份已标记（不静默剔除，见 quality.csv）；本次统计使用 {len(keep_idx)} 份")
+        log(f"质量标记为低的 {len(bad)} 份已标记（不静默剔除，见 quality.csv）；本次统计使用 {len(keep_idx)} 份")
     Xa = X[keep_idx]
     kept_ids = [ids[i] for i in keep_idx]
 
@@ -374,7 +323,7 @@ def main():
     dim_idx = {c: [cols.index(i) for i in dim_items[c]] for c in dims}
     missing = {c: len(dim_items[c]) for c in dims if len(dim_items[c]) != 10}
     if missing:
-        print(f"⚠️ 以下维度的题目数不是 10：{missing}")
+        log(f"⚠️ 以下维度的题目数不是 10：{missing}")
 
     report = []
     report.append(f"# RIASEC 中文版 · 样本分析报告\n")
@@ -424,10 +373,6 @@ def main():
             report.append(f"| {it} | {c} | {rr:.3f} | {sug} |")
             item_stats.append({"item_id": it, "dim": c, "item_total_r": round(float(rr), 4),
                                "suggestion": sug.replace("🔴", "").replace("⚠️", "").strip()})
-    with open(OUT_FILES["item_stats"], "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=["item_id", "dim", "item_total_r", "suggestion"])
-        w.writeheader()
-        w.writerows(item_stats)
 
     # 3) 重测稳定性
     if args.retest:
@@ -505,9 +450,6 @@ def main():
         norm[c] = [round(float(v), 4) for v in np.sort(per_item)]
         report.append(f"| {c} | {len(per_item)} | {per_item.mean():.3f} | {per_item.std(ddof=1):.3f} | "
                       f"{per_item.min():.2f} | {per_item.max():.2f} |")
-    with open(OUT_FILES["norm"], "w", encoding="utf-8") as f:
-        json.dump({"_note": "初版参照分布，来自内测样本；N 与采集时间见 analysis-report.md",
-                   "_n": len(Xa), "_generated": stamp, "dist": norm}, f, ensure_ascii=False, indent=2)
 
     report.append("\n> ⚠️ 这是**本次内测样本**的经验分布，不是中国大陆人群的常模。"
                   "在样本达到 n ≥ 1500、分层覆盖达标之前，任何对外表述都必须写明 N 与采集时间，"
@@ -525,10 +467,7 @@ def main():
     report.append("- 下一步：① 完成 2 周重测子样本（n ≥ 50）；② 补收敛效度与 DIF；"
                   "③ 若要把本量表对外发布，按 O*NET Tools Developer License §3(b) 还需完成 Validation Study。\n")
 
-    with open(OUT_FILES["report"], "w", encoding="utf-8") as f:
-        f.write("\n".join(report))
-    print(f"✓ 报告：{OUT_FILES['report']}")
-
+    items_writeback = None
     if args.write_norm:
         bank["norm"] = norm
         bank["norm_note"] = {
@@ -538,9 +477,24 @@ def main():
             "source_file": os.path.basename(args.data),
             "warning": "内测中间产物，非正式常模；对外表述必须注明 N 与采集时间",
         }
-        with open(ITEMS_WRITE, "w", encoding="utf-8") as f:
-            json.dump(bank, f, ensure_ascii=False, indent=2)
-        print(f"✓ 已把参照分布写回 {args.items}")
+        items_writeback = bank
+
+    result = {
+        "report": "\n".join(report),
+        "quality": qrows,
+        "item_stats": item_stats,
+        "norm": norm,
+        "norm_meta": {"n": len(Xa), "collected": stamp, "source_file": os.path.basename(args.data)},
+        "items_writeback": items_writeback,
+        "summary": {
+            "responses_read": len(ids),
+            "responses_used": len(keep_idx),
+            "quality_flagged": len(bad),
+            "items_matched": len(cols),
+        },
+    }
+    sys.stdout.write(json.dumps(result, ensure_ascii=False))
+    sys.stdout.write("\n")
 
 
 if __name__ == "__main__":
