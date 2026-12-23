@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  分享图（Open Graph）源文件 · 1200×630
+  用法：node tools/make-og.mjs（需要本机装有 Chrome/Edge 与 puppeteer 之外的无依赖方案）
+  手工方式：用浏览器打开本文件，窗口调成 1200×630，全屏截图后裁到 1200×630 保存为 og.png
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>职业兴趣探索 · 分享图</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:630px;overflow:hidden}
+  body{
+    background:linear-gradient(168deg,#0E0C16 0%,#221C31 62%,#2E2743 100%);
+    color:#fff;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    position:relative;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 点阵纹理 */
+  body::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1px);
+    background-size:22px 22px;opacity:.5;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 78%);
+            mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 78%);
+  }
+  /* 暖色光晕 */
+  body::after{
+    content:"";position:absolute;width:380px;height:380px;right:-100px;top:-80px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,105,74,.34),transparent 68%);
+  }
+  .stage{position:relative;z-index:2;width:1200px;height:630px;padding:64px 76px;display:flex;flex-direction:column}
+  .eyebrow{font-size:15px;letter-spacing:.14em;color:rgba(255,255,255,.55);margin-bottom:22px}
+  h1{font-size:52px;line-height:1.30;font-weight:700;letter-spacing:-.02em;max-width:19em}
+  h1 .thin{color:rgba(255,255,255,.62);font-weight:600}
+  .lead{font-size:22px;line-height:1.7;color:rgba(255,255,255,.72);margin-top:26px;max-width:30em}
+  .spacer{flex:1}
+  .types{display:flex;gap:12px;align-items:flex-end}
+  .type{
+    width:118px;padding:12px 0 10px;text-align:center;
+    background:rgba(47,111,94,.22);border:1px solid rgba(61,138,116,.42);border-radius:8px;
+  }
+  .type b{display:block;font-size:26px;letter-spacing:.04em;color:#7FD3B4}
+  .type span{display:block;font-size:13px;color:rgba(255,255,255,.62);margin-top:2px}
+  .foot{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);
+  }
+  .note{font-size:15px;color:rgba(255,255,255,.55);line-height:1.7}
+  .url{font-size:16px;color:rgba(255,255,255,.80);font-weight:600;text-align:right}
+  .url span{display:block;font-size:13px;color:rgba(255,255,255,.45);font-weight:400;margin-top:6px}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="eyebrow">RIASEC 六型 · 职业兴趣探索 · v1.0.0 研究性内测</div>
+    <h1>它不告诉你该做什么职业，<br><span class="thin">它告诉你更愿意把时间花在哪类事情上。</span></h1>
+    <div class="lead">六关施测 · 全客户端计分，答卷不出浏览器 · 方法学、局限与逐题对照全部公开。</div>
+    <div class="spacer"></div>
+    <div class="types">
+      <div class="type"><b>R</b><span>现实型</span></div>
+      <div class="type"><b>I</b><span>研究型</span></div>
+      <div class="type"><b>A</b><span>艺术型</span></div>
+      <div class="type"><b>S</b><span>社会型</span></div>
+      <div class="type"><b>E</b><span>企业型</span></div>
+      <div class="type"><b>C</b><span>常规型</span></div>
+    </div>
+    <div class="foot">
+      <div class="note">非诊断工具 · 不得用于招聘录用决策<br>尚未建立正式常模</div>
+      <div class="url">jace-kin.github.io/riasec-zh<span>源码与逐题对照：github.com/Jace-Kin/riasec-zh</span></div>
+    </div>
+  </div>
+</body>
+</html>

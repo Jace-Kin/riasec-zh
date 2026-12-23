@@ -139,7 +139,7 @@ for (const f of walk(OUT)) {
   if (/example\.com/.test(html)) {
     prelaunch.push(`${relative(OUT, f).replace(/\\/g, "/")}：canonical 仍指向 example.com（发布前设 SITE_URL）`);
   }
-  if (/assets\/og\.png/.test(html)) {
+  if (/assets\/og\.png/.test(html) && !existsSync(resolve(OUT, "assets", "og.png"))) {
     prelaunch.push(`${relative(OUT, f).replace(/\\/g, "/")}：og:image 指向尚未生成的 assets/og.png`);
   }
 }

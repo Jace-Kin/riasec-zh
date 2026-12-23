@@ -165,6 +165,15 @@ function main() {
   // 样式
   copyFileSync(resolve(SITE, "assets", "site.css"), resolve(OUT, "assets", "site.css"));
 
+  // 分享图（og:image）
+  const ogSrc = resolve(SITE, "assets", "og.png");
+  if (existsSync(ogSrc)) {
+    copyFileSync(ogSrc, resolve(OUT, "assets", "og.png"));
+    console.log("  ✓ 分享图  assets/og.png（1200×630）");
+  } else {
+    console.log("  ⚠ 缺少 site/assets/og.png，分享卡片不会有预览图");
+  }
+
   // 单文件测评页 → assess/riasec.html（自包含，可单独分享）
   const toolSrc = resolve(ROOT, "dist", "riasec-zh-v1.0.0.html");
   if (existsSync(toolSrc)) {

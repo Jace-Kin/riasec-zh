@@ -5,16 +5,19 @@
 > 当前阶段：**研究性内测**，样本收集中，尚未建立正式常模，不开展经营性业务。
 
 🌐 **在线体验**：<https://jace-kin.github.io/riasec-zh/>
+📦 **源码**：<https://github.com/Jace-Kin/riasec-zh>
 
 ```bash
 npm run build          # 构建：单文件测评页 + 静态站点
 npm test               # 全部校验：86 项链路断言 + 269 项站点断言 + 题库封印 + 违禁词扫描
+npm run analyze:demo   # 用合成数据跑一遍分析管线（α / item-total / 重测 / EFA + 平行分析）
 ```
 
 | 产物 | 说明 |
 |---|---|
 | `dist/riasec-zh-v1.0.0.html` | **单文件测评页**（80 KB，零外部依赖，双击即跑，可单独分享） |
 | `dist-site/` | **完整静态站点**（首页 / 方法学 / 测评落地页 / 关于 / 隐私 / 条款 / 404 + sitemap + robots） |
+| `reports/` | 样本分析产物（分析报告 / 题目统计 / 参照分布 / 作答质量标记） |
 
 ---
 

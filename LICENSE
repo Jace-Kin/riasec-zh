@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-## 关于本许可的适用范围（重要）
-
-本 MIT 许可适用于本仓库中的**源代码、构建脚本、界面模板、报告文案与项目文档**。
-
-**测评题目（`content/*/items.json`）不适用 MIT**，其授权与署名见 [NOTICE](NOTICE)。
-本仓库中包含基于 O*NET® Interest Profiler 的改编内容，受
-O*NET Tools Developer License 约束。
-
-第三方商标归其各自权利人所有。
