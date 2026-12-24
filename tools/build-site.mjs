@@ -86,8 +86,8 @@ function jsonLdFor(src, cfg, canonical) {
 /* ------------------------- 页面配置 ------------------------- */
 const CONFIG = {
   "index.html": {
-    out: "index.html", root: "", title: `${SITE_NAME} · 它不告诉你该做什么职业，它告诉你你更愿意把时间花在哪`,
-    desc: "一个有据可查的职业兴趣测评：60 道题改编自 O*NET 职业兴趣量表，测出六类工作活动的相对偏好，并公开完整方法学与局限。内测阶段，免费、不注册。",
+    out: "index.html", root: "", title: `${SITE_NAME} · 你更愿意把时间花在哪类事情上`,
+    desc: "68 道职业情境题，约 13 分钟，量出你在六类工作活动上的兴趣偏好。题目改编自 O*NET 职业兴趣量表，方法与局限公开。内测阶段，免费、不注册。",
     ogType: "website", active: {},
   },
   "method.html": {
@@ -97,7 +97,7 @@ const CONFIG = {
   },
   "about.html": {
     out: "about.html", root: "", title: `关于我们 · ${SITE_NAME}`,
-    desc: "我们为什么做这个测评、我们坚持什么、我们不做什么，以及从题库改编、测量学验证到正式常模建立的当前进度与联系方式。",
+    desc: "项目为什么做这个测评、坚持什么、不做什么，以及从题库改编、测量学验证到正式常模建立的当前进度和联系方式。",
     ogType: "website", active: { about: ' aria-current="page"' },
   },
   "privacy.html": {
@@ -107,17 +107,17 @@ const CONFIG = {
   },
   "terms.html": {
     out: "terms.html", root: "", title: `用户协议 · ${SITE_NAME}`,
-    desc: "本站为研究性内测：不是心理测评、不是职业咨询、不是招聘工具，不提供付费服务，也不出售或共享你的作答数据。",
+    desc: "本站为研究性内测：不是心理测评，不是职业咨询，也不是招聘工具；不提供付费服务，也不出售或共享你的作答数据。",
     ogType: "website", active: {},
   },
   "404.html": {
     out: "404.html", root: "", title: `页面不存在 · ${SITE_NAME}`,
-    desc: "你访问的地址不存在，或链接已失效。回到首页，或直接开始职业兴趣测评——测出你在六类工作活动上的相对位置。",
+    desc: "你访问的地址不存在，或者链接已经失效。可以回到首页，也可以直接开始职业兴趣测评，看看自己在六类工作活动上的兴趣偏好。",
     ogType: "website", robots: "noindex, nofollow", active: {},
   },
   "assess.html": {
     out: "assess/index.html", root: "../", title: `职业兴趣测评（RIASEC 六型）· ${SITE_NAME}`,
-    desc: "60 道题、5 点量表、约 13 分钟。测出你在六类工作活动上的相对位置，以及这份结果没告诉你什么。免费、不注册。",
+    desc: "68 道题、5 点量表、约 13 分钟。题目改编自 O*NET 职业兴趣量表，结果展示你在六类工作活动上的相对位置，并说明它没有告诉你什么。免费、不注册。",
     ogType: "website", active: {},
   },
 };
