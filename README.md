@@ -1,7 +1,7 @@
 # 职业兴趣探索（RIASEC 六型）· 中文本土化内测项目
 
 > **A Chinese-localised RIASEC vocational-interest instrument, built as an open research project.**
-> 题目改编自美国劳工部 O\*NET® Interest Profiler；六关施测、本地计分、方法学公开、逐题可溯源。
+> 题目改编自美国劳工部 O\*NET® Interest Profiler；连续施测（68 题，每题一个工作现场）、本地计分、方法学公开、逐题可溯源。
 > 当前阶段：**研究性内测**，样本收集中，尚未建立正式常模，不开展经营性业务。
 
 🌐 **在线体验**：<https://jace-kin.github.io/riasec-zh/>
@@ -9,7 +9,7 @@
 
 ```bash
 npm run build          # 构建：单文件测评页 + 静态站点
-npm test               # 全部校验：127 项链路断言 + 269 项站点断言 + 题库封印 + 违禁词扫描
+npm test               # 全部校验：112 项链路断言 + 269 项站点断言 + 题库封印 + 违禁词扫描
 npm run analyze:demo   # 用合成数据跑一遍分析管线（α / item-total / 重测 / EFA + 平行分析）
 ```
 
@@ -45,7 +45,7 @@ Licensing: code under MIT; adapted item content under the O\*NET Tools Developer
 | [落地方案-零主体免费验证版.md](落地方案-零主体免费验证版.md) | **零主体、零付费**的 4 周验证期执行方案 |
 | [P0-执行清单.md](P0-执行清单.md) | 逐周任务、验收标准、每周自检 |
 | [设计对齐-风变IDP交互模式.md](设计对齐-风变IDP交互模式.md) | 对标「风变人生设计」的调研与设计规格：方法论溯源、效度证据链、8 条边界规则、10 条警戒线 |
-| [docs/美术IP-小灯.md](docs/美术IP-小灯.md) | 原创美术 IP「小灯」的设定、扁平矢量插画规范、叙事台词与边界 |
+| [docs/美术IP-许寻.md](docs/美术IP-许寻.md) | 原创美术 IP「许寻」与六类工作现场插画的设定、视觉规范、场景化答题与边界 |
 
 ### 合规
 | 文档 | 内容 |

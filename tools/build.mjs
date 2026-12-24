@@ -170,12 +170,13 @@ function guardUnifiedScene(themesRaw) {
   }
 }
 
-// 美术 IP 守卫：插画必须是内联 SVG、零外链、零脚本
-function guardArt(art, themeCodes) {
+// 美术 IP 守卫：插画必须是内联 SVG、零外链、零脚本；六类现场 + 通用现场都要有图
+function guardArt(art) {
+  const keys = ["R", "I", "A", "S", "E", "C", "Q"];
   const all = [
     ["hero", art.hero],
     ["mini", art.mini],
-    ...themeCodes.map((c) => [`levels.${c}`, art.levels?.[c]]),
+    ...keys.map((c) => [`scenes.${c}`, art.scenes?.[c]]),
   ];
   for (const [name, s] of all) {
     if (typeof s !== "string" || !s.includes("<svg")) fail(`插画 ${name} 不是合法的内联 SVG`);
@@ -183,8 +184,23 @@ function guardArt(art, themeCodes) {
       fail(`插画 ${name} 不得包含脚本、事件属性或外部链接（单文件必须自包含）`);
     }
   }
-  for (const code of themeCodes) {
-    if (!art.levels?.[code]) fail(`缺少关卡插画：${code}`);
+  for (const code of keys) {
+    if (!art.scenes?.[code]) fail(`缺少现场插画：${code}`);
+  }
+}
+
+// 场景守卫：每道题都要有一个固定的「工作现场」，且引用的插画键必须存在
+function guardScenarios(scenarios, bank, art) {
+  const itemIds = bank.items.map((i) => i.id);
+  for (const id of itemIds) {
+    const s = scenarios[id];
+    if (!s || typeof s.scene !== "string" || !s.scene.trim()) fail(`题目 ${id} 缺少场景（scenarios.json）`);
+    if (s.scene.length > 70) fail(`题目 ${id} 的场景过长（${s.scene.length} 字）；场景只做呈现，不是剧情`);
+    if (!s.art || !art.scenes?.[s.art]) fail(`题目 ${id} 引用了不存在的插画键：${s.art}`);
+  }
+  for (const k of Object.keys(scenarios)) {
+    if (k.startsWith("_")) continue;
+    if (!itemIds.includes(k)) fail(`scenarios.json 含未知题目 id：${k}`);
   }
 }
 
@@ -320,31 +336,36 @@ function main() {
 
   const bankLiteral = JSON.stringify(bank);
   const tplLiteral = JSON.stringify(TEMPLATES);
+  const scenarios = JSON.parse(readFileSync(resolve(SRC, "scenarios.json"), "utf8"));
 
-  // 美术 IP 守卫：插画必须是内联 SVG（无外链、无脚本、无事件属性），六个关卡都要有图
-  guardArt(ART, themesRaw.themes.map((t) => t.code));
+  // 美术 IP 守卫（内联 SVG、零外链）+ 每道题的场景守卫
+  guardArt(ART);
+  guardScenarios(scenarios, bank, ART);
 
   if (!html.includes("/*__BANK__*/")) fail("模板缺少 /*__BANK__*/ 占位符");
   if (!html.includes("/*__TPL__*/")) fail("模板缺少 /*__TPL__*/ 占位符");
   if (!html.includes("/*__IP__*/")) fail("模板缺少 /*__IP__*/ 占位符");
+  if (!html.includes("/*__SCEN__*/")) fail("模板缺少 /*__SCEN__*/ 占位符");
 
-  html = html.replace("/*__BANK__*/", `const BANK = ${bankLiteral};\nconst ITEM_ORDER = ${JSON.stringify(order)};\nconst LEVELS = ${JSON.stringify(levels)};`);
+  html = html.replace("/*__BANK__*/", `const BANK = ${bankLiteral};\nconst ITEM_ORDER = ${JSON.stringify(order)};`);
   html = html.replace("/*__TPL__*/", `const TPL = ${tplLiteral};`);
   html = html.replace("/*__IP__*/", `const IP = ${JSON.stringify(IP)};\nconst ART = ${JSON.stringify(ART)};`);
+  html = html.replace("/*__SCEN__*/", `const SCENARIOS = ${JSON.stringify(scenarios)};`);
 
-  // 首屏静态渲染六关清单（保持静态，不依赖 JS；也让"首屏"包含完整的服务说明）
-  const levelsHtml = levels.map((L, i) => `
-        <div style="display:flex;gap:14px;padding:14px 0;${i ? "border-top:1px solid var(--line-2)" : ""}">
-          <div style="flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center">${i + 1}</div>
+  // 首屏静态渲染六类工作现场（保持静态，不依赖 JS）
+  const SCENE_LABEL = { R: "工作台现场", I: "实验台现场", A: "工作室现场", S: "对话的桌前", E: "会议室现场", C: "办公位现场" };
+  const dimsHtml = bank.dimensions.map((d) => `
+        <div style="display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line-2)">
+          <div style="flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--c-${d.code});font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">${d.code}</div>
           <div style="min-width:0">
-            <div style="font-weight:600;font-size:15.5px;line-height:1.5">${L.name} <span style="font-weight:400;color:var(--ink-3);font-size:14px">· ${L.subtitle}</span></div>
-            <div style="font-size:13px;color:var(--ink-3);line-height:1.7;margin-top:2px">${L.scene}</div>
+            <div style="font-weight:600;font-size:15.5px;line-height:1.5">${d.name} <span style="font-weight:400;color:var(--ink-3);font-size:14px">· ${d.gloss}</span></div>
+            <div style="font-size:13px;color:var(--ink-3);line-height:1.7;margin-top:2px">${SCENE_LABEL[d.code] || ""}</div>
           </div>
         </div>`).join("");
-  if (!html.includes("<!--__LEVELS_HTML__-->")) fail("模板缺少 <!--__LEVELS_HTML__--> 占位符");
-  html = html.replace("<!--__LEVELS_HTML__-->", levelsHtml);
+  if (!html.includes("<!--__DIMS_HTML__-->")) fail("模板缺少 <!--__DIMS_HTML__--> 占位符");
+  html = html.replace("<!--__DIMS_HTML__-->", dimsHtml);
 
-  // 美术 IP：把内联 SVG 注入静态首屏（小灯 + hero 插画）
+  // 美术 IP：把内联 SVG 注入静态首屏（许寻 + hero 插画）
   if (html.includes("<!--__HERO_ART__-->")) html = html.replace("<!--__HERO_ART__-->", ART.hero);
   if (html.includes("<!--__IP_MINI__-->")) html = html.split("<!--__IP_MINI__-->").join(ART.mini);
 
@@ -358,7 +379,8 @@ function main() {
   console.log(`  体积      ${kb} KB（单文件，零外部依赖）`);
   console.log(`  计分题    ${stats.scoredTotal}（6 维 × 10）`);
   console.log(`  质量题    ${stats.qualityTotal}（4 低频 + 4 一致性，不计分）`);
-  console.log(`  关卡      ${levels.length} 关（按人生主题），每关 10 计分题 + 质量题`);
+  console.log(`  场景      ${order.length} 个现场（每题一个，见 scenarios.json），按主题交错排序`);
+  console.log(`  插画      hero + 6 类现场 + 通用现场 + 小像（内联 SVG，零外链）`);
   console.log(`  报告组合  ${stats.pairs} 种 Top2 组合全部覆盖`);
   console.log(`  题目总数  ${order.length}`);
 }
