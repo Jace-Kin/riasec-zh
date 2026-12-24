@@ -4,7 +4,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const h = readFileSync(resolve(ROOT, "dist/riasec-zh-v1.0.0.html"), "utf8");
+const h = readFileSync(resolve(ROOT, "dist/riasec-zh-v1.0.1.html"), "utf8");
 const intro = /<section id="s-intro">([\s\S]*?)<\/section>/.exec(h)[1];
 const css = /<style>([\s\S]*?)<\/style>/.exec(h)[1];
 

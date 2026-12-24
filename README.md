@@ -15,7 +15,7 @@ npm run analyze:demo   # 用合成数据跑一遍分析管线（α / item-total 
 
 | 产物 | 说明 |
 |---|---|
-| `dist/riasec-zh-v1.0.0.html` | **单文件测评页**（80 KB，零外部依赖，双击即跑，可单独分享） |
+| `dist/riasec-zh-v1.0.1.html` | **单文件测评页**（80 KB，零外部依赖，双击即跑，可单独分享） |
 | `dist-site/` | **完整静态站点**（首页 / 方法学 / 测评落地页 / 关于 / 隐私 / 条款 / 404 + sitemap + robots） |
 | `reports/` | 样本分析产物（分析报告 / 题目统计 / 参照分布 / 作答质量标记） |
 
@@ -65,7 +65,7 @@ Licensing: code under MIT; adapted item content under the O\*NET Tools Developer
 ## 目录结构
 
 ```
-content/riasec-zh/v1.0.0/     题库、主题、报告模板、改编对照表、内容封印
+content/riasec-zh/v1.0.1/     题库、主题、报告模板、改编对照表、内容封印
 src/app.template.html          单文件测评页模板
 site/                          站点：layout + pages + assets
 tools/                         构建 / 测试 / 分析 / 封印 / 扫描 / 导出

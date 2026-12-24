@@ -36,7 +36,7 @@ DIMS = ["R", "I", "A", "S", "E", "C"]
 FACTOR_LOADING = 0.72
 ITEMS_JSON = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "content", "riasec-zh", "v1.0.0", "items.json",
+    "content", "riasec-zh", "v1.0.1", "items.json",
 )
 
 

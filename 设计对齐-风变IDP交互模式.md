@@ -373,7 +373,7 @@
 
 | # | 内容 | 状态 | 位置 |
 |---|---|---|---|
-| 1 | 六关主题定义 + 逐题归属 | ✅ | `content/riasec-zh/v1.0.0/themes.json` |
+| 1 | 六关主题定义 + 逐题归属 | ✅ | `content/riasec-zh/v1.0.1/themes.json` |
 | 2 | 构建期合并主题 + 平衡校验（每关 10 计分题 / 每维共 10 题 / 同维度连击 ≤ 2） | ✅ | `tools/build.mjs` |
 | 3 | 新视觉系统（夜色 hero / 水印编号 / 点阵 / 短横线 / 扁平无阴影） | ✅ | `src/app.template.html` |
 | 4 | 六关答题流（关卡引言 / 关卡内进度 / 关卡切分） | ✅ | 同上 |
@@ -478,4 +478,4 @@ node tools/seal.mjs --check # 只检查不写入
 
 **风险与验证要求**：逐题场景化属于 presentation-layer 改动，依据 §5 引用的证据（Landers & Collmus 2022），逐题情境化会带来构念漂移的风险。因此本条记为**需在真实样本上重新验证**（α / item-total / EFA）；若结构不成立，优先回退到无场景版本。
 
-**文档与实现位置**：`docs/美术IP-许寻.md`、`content/riasec-zh/v1.0.0/scenarios.json`、`content/riasec-zh/v1.0.0/illustrations.js`、`src/app.template.html`。
+**文档与实现位置**：`docs/美术IP-许寻.md`、`content/riasec-zh/v1.0.1/scenarios.json`、`content/riasec-zh/v1.0.1/illustrations.js`、`src/app.template.html`。

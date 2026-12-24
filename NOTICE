@@ -12,7 +12,7 @@
 
 ## 一、O\*NET Interest Profiler（测评题目）
 
-本仓库 `content/riasec-zh/v1.0.0/items.json` 中 60 道计分题的**活动域结构**改编自：
+本仓库 `content/riasec-zh/v1.0.1/items.json` 中 60 道计分题的**活动域结构**改编自：
 
 > **O\*NET® Interest Profiler**（Short Form，60 题）
 > 属于 **O\*NET® Career Exploration Tools**
@@ -102,8 +102,8 @@ USDOL/ETA has not approved, endorsed, or tested these modifications.
 - 构建与测试脚本（`tools/`）
 - 站点模板与界面实现（`site/`、`src/`）
 - 单文件测评页模板（`src/app.template.html`）
-- 报告模板文案库（`content/riasec-zh/v1.0.0/report-templates.js`）
-- 六关主题定义与现实任务（`content/riasec-zh/v1.0.0/themes.json`）
+- 报告模板文案库（`content/riasec-zh/v1.0.1/report-templates.js`）
+- 六关主题定义与现实任务（`content/riasec-zh/v1.0.1/themes.json`）
 - 8 道作答质量检测题（原创）
 - 全部项目文档（`docs/`、`*.md`）
 

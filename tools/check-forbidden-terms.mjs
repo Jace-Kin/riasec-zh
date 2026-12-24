@@ -98,20 +98,20 @@ const WARN = [
 /* --------------------------- 文件分类 --------------------------- */
 // 题干数据文件：临床化词在此语境下不阻断（它们描述的是被测者将来从事的职业活动）
 const ITEM_FILES = new Set([
-  "content/riasec-zh/v1.0.0/items.json",
-  "content/riasec-zh/v1.0.0/questionnaire-order.csv",
-  "content/riasec-zh/v1.0.0/themes.json",
+  "content/riasec-zh/v1.0.1/items.json",
+  "content/riasec-zh/v1.0.1/questionnaire-order.csv",
+  "content/riasec-zh/v1.0.1/themes.json",
 ]);
 // 内部记录：只 WARN，不阻断（决策书本来就要讨论被禁词本身）
 const INTERNAL_FILES = new Set([
-  "content/riasec-zh/v1.0.0/adaptation-map.md",
+  "content/riasec-zh/v1.0.1/adaptation-map.md",
   "M0-1-题目版权与许可路线决策书.md",
   "M0-2-GB45253-适用性判定与表述规范.md",
   "career-assessment-plan.md",
   "落地方案-零主体免费验证版.md",
   "设计对齐-风变IDP交互模式.md",
   "P0-执行清单.md",
-  "content/riasec-zh/v1.0.0/content.seal.json",
+  "content/riasec-zh/v1.0.1/content.seal.json",
   "docs/专家评审邀约包.md",
   "docs/问卷平台建卷说明书.md",
   "docs/建卷稿-RIASEC-68题.md",
@@ -121,7 +121,7 @@ const INTERNAL_FILES = new Set([
 
 /* --------------------------- 扫描范围 --------------------------- */
 const TARGET_DIRS = ["content", "src", "docs", "site", "dist-site"];
-const TARGET_FILES = ["dist/riasec-zh-v1.0.0.html", "career-assessment-plan.md",
+const TARGET_FILES = ["dist/riasec-zh-v1.0.1.html", "career-assessment-plan.md",
   "M0-1-题目版权与许可路线决策书.md", "M0-2-GB45253-适用性判定与表述规范.md",
   "落地方案-零主体免费验证版.md", "设计对齐-风变IDP交互模式.md", "P0-执行清单.md"];
 
@@ -145,7 +145,7 @@ function walk(dir, out = []) {
  */
 const ITEM_STEMS = (() => {
   try {
-    const p = resolve(ROOT, "content/riasec-zh/v1.0.0/items.json");
+    const p = resolve(ROOT, "content/riasec-zh/v1.0.1/items.json");
     const bank = JSON.parse(readFileSync(p, "utf8"));
     return bank.items.map((i) => i.stem).filter(Boolean);
   } catch { return []; }

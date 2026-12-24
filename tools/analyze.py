@@ -39,7 +39,7 @@ import numpy as np
 
 ITEMS_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "content", "riasec-zh", "v1.0.0", "items.json",
+    "content", "riasec-zh", "v1.0.1", "items.json",
 )
 CST = timezone(timedelta(hours=8))
 

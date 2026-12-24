@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DIST = resolve(ROOT, "dist/riasec-zh-v1.0.0.html");
+const DIST = resolve(ROOT, "dist/riasec-zh-v1.0.1.html");
 
 /* ------------------------- 最小 DOM 桩 ------------------------- */
 function makeCtx() {
@@ -100,7 +100,7 @@ vm.createContext(sandbox);
 
 /* ------------------------- 准备一份作答 ------------------------- */
 const bank = JSON.parse(
-  readFileSync(resolve(ROOT, "content/riasec-zh/v1.0.0/items.json"), "utf8")
+  readFileSync(resolve(ROOT, "content/riasec-zh/v1.0.1/items.json"), "utf8")
 );
 // 以构建产物里的 BANK 为准（构建期会把关卡主题合并进题目）
 const bankBuilt = JSON.parse(/const BANK = (\{[\s\S]*?\});\nconst ITEM_ORDER/.exec(html)[1]);
@@ -296,7 +296,7 @@ assert(!/<img[^>]+src="http/.test(html), "所有插画都是内联 SVG（无外�
 
 // 规则 7：题干内容封印
 {
-  const sealPath = resolve(ROOT, "content/riasec-zh/v1.0.0/content.seal.json");
+  const sealPath = resolve(ROOT, "content/riasec-zh/v1.0.1/content.seal.json");
   assert(existsSync(sealPath), "题库封印文件存在（规则 7）");
   if (existsSync(sealPath)) {
     const seal = JSON.parse(readFileSync(sealPath, "utf8"));

@@ -4,7 +4,7 @@
  *   node tools/export-questionnaire.mjs
  *
  * 产出（写到 docs/ 与 content/）：
- *   content/riasec-zh/v1.0.0/questionnaire-order.csv   68 题顺序清单（建卷/导出对齐的唯一依据）
+ *   content/riasec-zh/v1.0.1/questionnaire-order.csv   68 题顺序清单（建卷/导出对齐的唯一依据）
  *   docs/建卷稿-RIASEC-68题.md                        可直接照抄进问卷平台的题目稿
  *
  * 为什么需要它：
@@ -19,7 +19,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = resolve(ROOT, "content/riasec-zh/v1.0.0");
+const SRC = resolve(ROOT, "content/riasec-zh/v1.0.1");
 const OUT = resolve(ROOT, "docs");
 
 const bank = JSON.parse(readFileSync(resolve(SRC, "items.json"), "utf8"));
@@ -103,7 +103,7 @@ md.push(`| 题库版本 | ${bank.version} |`);
 md.push(`| 题目总数 | ${ORDER.length}（计分 ${ORDER.filter(i => byId[i].type === "scored").length} + 质量 ${ORDER.filter(i => byId[i].type !== "scored").length}） |`);
 md.push(`| 反应量表 | ${bank.responseScale.labels.join(" / ")} |`);
 md.push(`| 建议完成时长 | ${bank.estimatedMinutes} 分钟 |`);
-md.push(`| 顺序清单 | \`content/riasec-zh/v1.0.0/questionnaire-order.csv\` |`);
+md.push(`| 顺序清单 | \`content/riasec-zh/v1.0.1/questionnaire-order.csv\` |`);
 md.push("");
 md.push("---");
 md.push("");

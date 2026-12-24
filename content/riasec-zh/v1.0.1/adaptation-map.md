@@ -2,7 +2,7 @@
 
 > **工具**：O\*NET® Interest Profiler Short Form（60 题）｜**权利人**：U.S. Department of Labor, Employment and Training Administration (USDOL/ETA)
 > **许可**：O\*NET Tools Developer License（修改/扩展路径）｜**关系**：adapted（改编，非逐字翻译）
-> **中文题库版本**：v1.0.0｜**对照表版本**：v1.0.0｜制定日期 2026-12-23
+> **中文题库版本**：v1.0.1｜**对照表版本**：v1.0.1｜制定日期 2026-12-23｜修订日期 2026-12-24
 
 ---
 
@@ -44,17 +44,17 @@
 | I10 | 做一批血样检验… | Do laboratory tests to identify diseases | 20 | 检验 / 辅助判断 | 保留"检测结果辅助判断"的表述，避免造成诊断印象 |
 | A01 | 写一部长篇小说… | Write books or plays | 21 | 文学创作 / 打磨 | 保留长篇与反复推敲 |
 | A02 | 为一场话剧绘制舞台布景… | Paint sets for plays | 22 | 舞台美术 / 方案落地 | 增加"从设计稿到可搭建方案"的实现环节 |
-| A03 | 在一支乐队里演奏乐器… | Play a musical instrument | 23 | 器乐演奏 / 合奏 | 增加"与其他乐手磨合配合"的协作特征 |
+| A03 | 在一支乐队里演奏乐器… | Play a musical instrument | 23 | 器乐演奏 / 合奏 | 增加「与其他乐手一起排练演出」的协作特征 |
 | A04 | 写一部影视剧本… | Write scripts for movies or television shows | 24 | 剧本创作 / 结构推进 | 用"影视"覆盖电影与电视 |
 | A05 | 为一段影像编曲… | Compose or arrange music | 25 | 作曲编曲 / 情绪控制 | 增加"情绪走向"作为创作判断维度 |
 | A06 | 在一场爵士或踢踏舞演出中… | Perform jazz or tap dance | 26 | 舞蹈表演 / 舞台演出 | 保留具体舞种与演出属性 |
-| A07 | 画一组人物速写… | Draw pictures | 27 | 绘画 / 观察表现 | 保留速写与抓动态这一绘画取向 |
+| A07 | 画一组人物速写… | Draw pictures | 27 | 绘画 / 观察表现 | 保留速写与抓动作神情这一绘画取向 |
 | A08 | 在乐队中担任主唱… | Sing in a band | 28 | 演唱 / 声乐训练 | 增加"换气与气口"这类声乐技术细节 |
 | A09 | 为一部影片制作特效镜头… | Create special effects for movies | 29 | 影视特效 / 合成 | 增加"合成与实拍结合"的技术特征 |
 | A10 | 剪辑一部成片… | Edit movies | 30 | 剪辑 / 节奏调性 | 保留剪辑作为独立创作判断（对应一致性题 QCA1） |
 | S01 | 一对一带一个人做康复训练动作… | Teach an individual an exercise routine | 31 | 一对一指导 / 康复训练 | 场景本土化为康复训练场景 |
 | S02 | 教一群孩子某项运动的规则… | Teach children how to play sports | 32 | 儿童体育教学 / 纠姿 | 保留"教规则 + 纠正动作"两要素 |
-| S03 | 陪一位情绪困扰的人谈清楚困扰的来源… | Help people with personal or emotional problems | 33 | 心理支持 / 资源转介 | 表述刻意避免"治疗/咨询"等临床用语（对应一致性题 QCS1） |
+| S03 | 陪一位心情低落的人聊聊他的问题… | Help people with personal or emotional problems | 33 | 心理支持 / 资源转介 | 表述刻意避免"治疗/咨询"等临床用语（对应一致性题 QCS1） |
 | S04 | 教聋人或听障人士手语… | Teach sign language to people who are deaf or hard of hearing | 34 | 手语教学 / 特殊教育 | 保留技能传授属性 |
 | S05 | 为几个人做职业方向建议… | Give career guidance to people | 35 | 职业指导 / 咨询 | 保留"给建议 + 结合个人情况"结构 |
 | S06 | 协助带领一次团体辅导… | Help conduct a group therapy session | 36 | 团体辅导 / 场控 | 用"协助带领"体现支持性角色，避免临床角色 |
@@ -73,7 +73,7 @@
 | E09 | 把自己的想法变成一家公司… | Start your own business | 49 | 创业 / 全流程 | 保留"从零起步、全流程承担" |
 | E10 | 经营一家服装店… | Manage a clothing store | 50 | 服装零售 / 库存周转 | 保留"款式判断 + 库存周转"两个经营决策 |
 | C01 | 用表格软件搭一个能自动算账的表… | Develop a spreadsheet using computer software | 51 | 表格构建 / 公式校验 | 增加"校验规则"使活动不止于录入 |
-| C02 | 核算一批员工的工资… | Calculate the wages of employees | 52 | 薪资核算 / 多项对齐 | 增加考勤与扣款对齐，保留精确核算属性 |
+| C02 | 核算一批员工的工资… | Calculate the wages of employees | 52 | 薪资核算 / 多项核对 | 增加考勤与扣款核算，保留精确核算属性 |
 | C03 | 校对一批已经填好的表单… | Proofread records or forms | 53 | 校对 / 查错漏 | 保留"填错或漏填"双重要求 |
 | C04 | 用扫码设备盘点仓库耗材… | Inventory supplies using a hand-held computer | 54 | 盘点 / 设备辅助 | 把"手持电脑"具体化为扫码设备 |
 | C05 | 在一批联网电脑上批量安装软件… | Install software across computers on a large network | 55 | IT 运维 / 批量作业 | 保留跨多机的批量属性 |

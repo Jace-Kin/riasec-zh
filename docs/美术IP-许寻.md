@@ -1,6 +1,6 @@
 # 美术 IP「许寻」与六类工作现场插画
 
-> 版本 1.0.0（2026-12-24 起替换原卡通角色「小灯」）｜实现：`content/riasec-zh/v1.0.0/illustrations.js`
+> 版本 1.0.1（2026-12-24 起替换原卡通角色「小灯」）｜实现：`content/riasec-zh/v1.0.1/illustrations.js`
 > 关联：[设计对齐-风变IDP交互模式](设计对齐-风变IDP交互模式.md)｜[README](README.md)
 
 ---
@@ -54,7 +54,7 @@
 
 ## 3. 场景化答题（每题一个现场）
 
-- **场景句**：`content/riasec-zh/v1.0.0/scenarios.json`，68 题每题一条，**固定文本，不随作答变化**。
+- **场景句**：`content/riasec-zh/v1.0.1/scenarios.json`，68 题每题一条，**固定文本，不随作答变化**。
 - **呈现顺序**：现场插画 → 场景句 → 题干（活动陈述）→ 提问语 → **5 档愿意程度刻度**。
 - **交互**：5 个刻度按钮（点击；键盘 1–5 也可），选中后高亮并自动进入下一题；可「上一题」回看。
 - **连续作答**：**不设关卡、不打断**。68 题一条流水线，进度条贯穿全程。
@@ -98,8 +98,8 @@
 
 | 文件 | 作用 |
 |---|---|
-| `content/riasec-zh/v1.0.0/illustrations.js` | 导出 `IP`（角色 / 提问语）与 `ART`（hero / mini / 六类现场 + Q） |
-| `content/riasec-zh/v1.0.0/scenarios.json` | 68 题场景句 + 插画键 |
+| `content/riasec-zh/v1.0.1/illustrations.js` | 导出 `IP`（角色 / 提问语）与 `ART`（hero / mini / 六类现场 + Q） |
+| `content/riasec-zh/v1.0.1/scenarios.json` | 68 题场景句 + 插画键 |
 | `tools/build.mjs` | 校验（`guardArt` / `guardScenarios`）并注入 `IP` / `ART` / `SCENARIOS` |
 | `src/app.template.html` | 场景化答题界面、结果页教练小像、分享卡小像 |
 

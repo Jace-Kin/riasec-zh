@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPORTS = resolve(ROOT, "reports");
-const ITEMS = resolve(ROOT, "content/riasec-zh/v1.0.0/items.json");
+const ITEMS = resolve(ROOT, "content/riasec-zh/v1.0.1/items.json");
 const PY = process.env.PYTHON || "python";
 
 /** 解析 --key value / --flag 形式的参数 */
@@ -117,7 +117,7 @@ writeFileSync(normPath, JSON.stringify({
 // ── 可选：把参照分布写回题库
 if (result.items_writeback) {
   const bank = result.items_writeback;
-  const itemsPath = assertInside(resolve(ROOT, "content/riasec-zh/v1.0.0/items.json"), "题库");
+  const itemsPath = assertInside(resolve(ROOT, "content/riasec-zh/v1.0.1/items.json"), "题库");
   const current = JSON.parse(readFileSync(itemsPath, "utf8"));
   current.norm = bank.norm;
   current.norm_note = bank.norm_note;

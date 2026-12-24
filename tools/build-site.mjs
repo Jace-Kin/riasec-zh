@@ -7,7 +7,7 @@
  *   site/layout.html            页面骨架（含 {{...}} 占位符）
  *   site/pages/*.html           各页内容
  *   site/assets/site.css        站点样式
- *   dist/riasec-zh-v1.0.0.html  单文件测评页（从 tools/build.mjs 的产物复制）
+ *   dist/riasec-zh-v1.0.1.html  单文件测评页（从 tools/build.mjs 的产物复制）
  *
  * 输出（dist-site/）：
  *   index.html  method.html  about.html  privacy.html  terms.html  404.html
@@ -162,8 +162,10 @@ function main() {
     built.push({ src, out: cfg.out, canonical });
   }
 
-  // 样式
+  // 样式与图标（图标用矢量内联，避免首屏 favicon 404）
   copyFileSync(resolve(SITE, "assets", "site.css"), resolve(OUT, "assets", "site.css"));
+  const iconSrc = resolve(SITE, "assets", "favicon.svg");
+  if (existsSync(iconSrc)) copyFileSync(iconSrc, resolve(OUT, "assets", "favicon.svg"));
 
   // 分享图（og:image）
   const ogSrc = resolve(SITE, "assets", "og.png");
@@ -175,12 +177,12 @@ function main() {
   }
 
   // 单文件测评页 → assess/riasec.html（自包含，可单独分享）
-  const toolSrc = resolve(ROOT, "dist", "riasec-zh-v1.0.0.html");
+  const toolSrc = resolve(ROOT, "dist", "riasec-zh-v1.0.1.html");
   if (existsSync(toolSrc)) {
     copyFileSync(toolSrc, resolve(OUT, "assess", "riasec.html"));
     console.log("  ✓ 测评页  assess/riasec.html（自包含单文件）");
   } else {
-    console.error("  ✗ 未找到 dist/riasec-zh-v1.0.0.html —— 先跑 node tools/build.mjs");
+    console.error("  ✗ 未找到 dist/riasec-zh-v1.0.1.html —— 先跑 node tools/build.mjs");
     process.exit(1);
   }
 

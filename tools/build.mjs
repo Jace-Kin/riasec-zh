@@ -4,11 +4,11 @@
  *   node tools/build.mjs
  *
  * 输入：
- *   content/riasec-zh/v1.0.0/items.json
- *   content/riasec-zh/v1.0.0/report-templates.js
+ *   content/riasec-zh/v1.0.1/items.json
+ *   content/riasec-zh/v1.0.1/report-templates.js
  *   src/app.template.html
  * 输出：
- *   dist/riasec-zh-v1.0.0.html   （单文件，双击即可运行，无任何外部依赖）
+ *   dist/riasec-zh-v1.0.1.html   （单文件，双击即可运行，无任何外部依赖）
  *
  * 构建前会做题库校验，任何不通过都直接失败，不产出文件。
  */
@@ -17,11 +17,11 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import TEMPLATES from "../content/riasec-zh/v1.0.0/report-templates.js";
-import { IP, ART } from "../content/riasec-zh/v1.0.0/illustrations.js";
+import TEMPLATES from "../content/riasec-zh/v1.0.1/report-templates.js";
+import { IP, ART } from "../content/riasec-zh/v1.0.1/illustrations.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = resolve(ROOT, "content/riasec-zh/v1.0.0");
+const SRC = resolve(ROOT, "content/riasec-zh/v1.0.1");
 const OUT_DIR = resolve(ROOT, "dist");
 
 /* ------------------------- 六关（人生主题） -------------------------

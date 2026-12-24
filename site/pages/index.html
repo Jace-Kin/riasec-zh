@@ -1,22 +1,78 @@
 <!-- 首页 -->
-<section class="hero">
+<section class="hero hero-home" aria-labelledby="hero-title">
   <div class="inner">
-    <div class="eyebrow">内测版 v1.0.0 · 样本收集中</div>
-    <h1>你更愿意把时间花在哪类事情上</h1>
-    <p class="lead">
-      职业规划没有标准答案。别人给的那个答案，多半是在替你做决定。
-      这个测评只做一件事：用一套能查到出处的方法，量出你在六类工作活动上的兴趣偏好，
-      再把结果能说明什么、不能说明什么一起写清楚。接下来怎么选，还是由你决定。
-    </p>
-    <div class="row">
-      <a class="btn" href="{{ROOT}}assess/riasec.html">开始测评（约 13 分钟）</a>
-      <a class="btn ghost" href="{{ROOT}}method.html">先看方法学</a>
-      <span class="sm">免费 · 不注册 · 作答不离开你的浏览器</span>
+    <div class="hero-main">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>内测版 v1.0.1 · 样本收集中</div>
+        <h1 id="hero-title">你更愿意把时间花在哪类事情上</h1>
+        <p class="lead">
+          职业规划没有标准答案。别人给的那个答案，多半是在替你做决定。
+          这个测评只做一件事：用一套能查到出处的方法，量出你在六类工作活动上的兴趣偏好，
+          再把结果能说明什么、不能说明什么一起写清楚。接下来怎么选，还是由你决定。
+        </p>
+        <div class="row">
+          <a class="btn" href="{{ROOT}}assess/riasec.html">开始测评（约 13 分钟）</a>
+          <a class="btn ghost" href="{{ROOT}}method.html">先看方法学</a>
+        </div>
+        <p class="hero-meta">免费 · 不注册 · 作答不离开你的浏览器</p>
+      </div>
+
+      <figure class="hero-visual">
+        <svg viewBox="0 0 460 460" width="460" height="460" role="img" aria-label="RIASEC 六类工作活动：现实型、研究型、艺术型、社会型、企业型、常规型的相对兴趣剖面示意">
+          <circle cx="230" cy="230" r="174" fill="none" stroke="rgba(255,255,255,.08)" stroke-dasharray="2 9"/>
+          <g fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1">
+            <polygon points="230,82 358.2,156 358.2,304 230,378 101.8,304 101.8,156"/>
+            <polygon points="230,132 314.9,181 314.9,279 230,328 145.1,279 145.1,181"/>
+            <polygon points="230,181 272.4,205.5 272.4,254.5 230,279 187.6,254.5 187.6,205.5"/>
+            <path d="M230 82V378M101.8 156L358.2 304M358.2 156L101.8 304"/>
+          </g>
+          <polygon points="230,112 313.1,182 340.9,294 230,330 167.6,266 153.8,186"
+            fill="rgba(61,138,116,.30)" stroke="#6FC3A8" stroke-width="2.5" stroke-linejoin="round"/>
+          <g fill="#F3E1BD">
+            <circle cx="230" cy="112" r="4"/>
+            <circle cx="313.1" cy="182" r="4"/>
+            <circle cx="340.9" cy="294" r="5.5" fill="#C9694A"/>
+            <circle cx="230" cy="330" r="4"/>
+            <circle cx="167.6" cy="266" r="4"/>
+            <circle cx="153.8" cy="186" r="4"/>
+          </g>
+          <g class="hex-l">
+            <text x="230" y="32" text-anchor="middle">R</text>
+            <text x="396.3" y="128" text-anchor="middle">I</text>
+            <text x="396.3" y="320" text-anchor="middle">A</text>
+            <text x="230" y="416" text-anchor="middle">S</text>
+            <text x="63.7" y="320" text-anchor="middle">E</text>
+            <text x="63.7" y="128" text-anchor="middle">C</text>
+          </g>
+          <g class="hex-c">
+            <text x="230" y="51" text-anchor="middle">现实型</text>
+            <text x="396.3" y="147" text-anchor="middle">研究型</text>
+            <text x="396.3" y="339" text-anchor="middle">艺术型</text>
+            <text x="230" y="435" text-anchor="middle">社会型</text>
+            <text x="63.7" y="339" text-anchor="middle">企业型</text>
+            <text x="63.7" y="147" text-anchor="middle">常规型</text>
+          </g>
+        </svg>
+        <figcaption>
+          <span>六类工作活动 · 结构示意</span>
+          <span>报剖面，不报类型</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="hero-foot">
+      <ul class="hero-facts" role="list">
+        <li><b>68</b><span>道题</span></li>
+        <li><b>约 13</b><span>分钟</span></li>
+        <li><b>5</b><span>点量表</span></li>
+        <li><b>0</b><span>数据上传</span></li>
+      </ul>
+      <a class="hero-scroll" href="#intro">继续了解<span class="arrow" aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
 
-<section>
+<section id="intro">
   <div class="wrap">
     <div class="wm">01</div>
     <h2>测评做完了，为什么还是不知道选什么</h2>

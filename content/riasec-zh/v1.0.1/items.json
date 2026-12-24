@@ -1,8 +1,8 @@
 {
   "id": "riasec-zh",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "职业兴趣测评（RIASEC 六型）",
-  "subtitle": "内测版 v1.0.0",
+  "subtitle": "内测版 v1.0.1",
   "scaleType": "interest",
   "responseScale": {
     "min": 1,
@@ -52,18 +52,18 @@
 
     { "id": "A01", "type": "scored", "dim": "A", "stem": "写一部长篇小说，反复推敲人物动机和情节节奏。", "src": "onet-ip-sf#21" },
     { "id": "A02", "type": "scored", "dim": "A", "stem": "为一场话剧绘制舞台布景，把设计稿变成实际可搭建的方案。", "src": "onet-ip-sf#22" },
-    { "id": "A03", "type": "scored", "dim": "A", "stem": "在一支乐队里演奏乐器，跟其他乐手磨合成段落的配合。", "src": "onet-ip-sf#23" },
+    { "id": "A03", "type": "scored", "dim": "A", "stem": "在一支乐队里演奏乐器，和其他乐手一起排练演出曲目。", "src": "onet-ip-sf#23" },
     { "id": "A04", "type": "scored", "dim": "A", "stem": "写一部影视剧本，用对白和场面调度推进人物关系。", "src": "onet-ip-sf#24" },
     { "id": "A05", "type": "scored", "dim": "A", "stem": "为一段影像编曲，编排不同声部并调整整体的情绪走向。", "src": "onet-ip-sf#25" },
     { "id": "A06", "type": "scored", "dim": "A", "stem": "在一场爵士或踢踏舞演出中，完成编排好的独舞段落。", "src": "onet-ip-sf#26" },
-    { "id": "A07", "type": "scored", "dim": "A", "stem": "画一组人物速写，抓住动态和神情，而不是描摹细节。", "src": "onet-ip-sf#27" },
+    { "id": "A07", "type": "scored", "dim": "A", "stem": "画一组人物速写，重点抓住动作和神情，不抠细节。", "src": "onet-ip-sf#27" },
     { "id": "A08", "type": "scored", "dim": "A", "stem": "在乐队中担任主唱，练熟整首歌的换气和气口。", "src": "onet-ip-sf#28" },
     { "id": "A09", "type": "scored", "dim": "A", "stem": "为一部影片制作特效镜头，用合成与实拍结合的方式实现。", "src": "onet-ip-sf#29" },
     { "id": "A10", "type": "scored", "dim": "A", "stem": "剪辑一部成片，挑素材、定节奏，让整部片子有统一的调性。", "src": "onet-ip-sf#30" },
 
     { "id": "S01", "type": "scored", "dim": "S", "stem": "一对一地带一个人做康复训练动作，并根据他的状态调整强度。", "src": "onet-ip-sf#31" },
     { "id": "S02", "type": "scored", "dim": "S", "stem": "教一群孩子某项运动的规则和基本动作，纠正他们的姿势。", "src": "onet-ip-sf#32" },
-    { "id": "S03", "type": "scored", "dim": "S", "stem": "陪一位情绪困扰的人谈清楚困扰的来源，并帮他找到可求助的资源。", "src": "onet-ip-sf#33" },
+    { "id": "S03", "type": "scored", "dim": "S", "stem": "陪一位心情低落的人聊聊他的问题，帮他找到可以求助的地方。", "src": "onet-ip-sf#33" },
     { "id": "S04", "type": "scored", "dim": "S", "stem": "教聋人或听障人士手语，从最常用的日常表达开始练。", "src": "onet-ip-sf#34" },
     { "id": "S05", "type": "scored", "dim": "S", "stem": "为几个人做职业方向建议，结合他们的经历分析各自适合的路径。", "src": "onet-ip-sf#35" },
     { "id": "S06", "type": "scored", "dim": "S", "stem": "协助带领一次团体辅导，维持讨论秩序并关注沉默的成员。", "src": "onet-ip-sf#36" },
@@ -84,7 +84,7 @@
     { "id": "E10", "type": "scored", "dim": "E", "stem": "经营一家服装店，判断进货款式并把库存周转做起来。", "src": "onet-ip-sf#50" },
 
     { "id": "C01", "type": "scored", "dim": "C", "stem": "用表格软件搭一个能自动算账的表，把公式和校验规则都设好。", "src": "onet-ip-sf#51" },
-    { "id": "C02", "type": "scored", "dim": "C", "stem": "核算一批员工的工资，把考勤、加班与各项扣款对齐。", "src": "onet-ip-sf#52" },
+    { "id": "C02", "type": "scored", "dim": "C", "stem": "核算一批员工的工资，算清考勤、加班和各项扣款。", "src": "onet-ip-sf#52" },
     { "id": "C03", "type": "scored", "dim": "C", "stem": "校对一批已经填好的表单，逐项检查有没有填错或漏填。", "src": "onet-ip-sf#53" },
     { "id": "C04", "type": "scored", "dim": "C", "stem": "用扫码设备盘点仓库耗材，逐项核对数量与出入库记录。", "src": "onet-ip-sf#54" },
     { "id": "C05", "type": "scored", "dim": "C", "stem": "在一批联网电脑上批量安装软件，确保每一台都装成功。", "src": "onet-ip-sf#55" },

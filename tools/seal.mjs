@@ -17,7 +17,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = resolve(ROOT, "content/riasec-zh/v1.0.0");
+const SRC = resolve(ROOT, "content/riasec-zh/v1.0.1");
 const ITEMS = resolve(SRC, "items.json");
 const SEAL = resolve(SRC, "content.seal.json");
 
